@@ -3,6 +3,8 @@ package org.dataalgorithms.util;
 import java.util.Scanner;
 import org.apache.log4j.Logger;
 
+import java.io.Serializable;
+
 /**
  * Container for two Java objects (similar to CAR and CDR in Lisp!). 
  * This class is used for handling paired/unpaired reads of genome raw data.
@@ -10,7 +12,7 @@ import org.apache.log4j.Logger;
  * @author Mahmoud Parsian
  *
  */
-public class Pair<TYPE1, TYPE2> implements Comparable {
+public class Pair<TYPE1 extends Comparable, TYPE2 extends Comparable> implements Comparable, Serializable {
 
     private static final Logger THE_LOGGER = Logger.getLogger(Pair.class);
 
@@ -85,12 +87,20 @@ public class Pair<TYPE1, TYPE2> implements Comparable {
         if (!(obj instanceof Pair)) {
             return +1;
         }
+
         Pair p = (Pair) obj;
+
         if (same(p.t1, this.t1) && same(p.t2, this.t2)) {
             return 0;
         }
 
-        return -1;
+        int c = ((Comparable)this.t1).compareTo(p.t1);
+
+        if (c != 0) {
+            return c;
+        }
+
+        return ((Comparable)this.t2).compareTo(p.t2);
     }
 
     @Override

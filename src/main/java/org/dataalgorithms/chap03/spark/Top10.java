@@ -2,6 +2,7 @@ package org.dataalgorithms.chap03.spark;
 
 // STEP-0: import required classes and interfaces
 import org.dataalgorithms.util.SparkUtil;
+import org.dataalgorithms.util.Pair;
 
 import scala.Tuple2;
 import org.apache.spark.api.java.JavaRDD;
@@ -82,17 +83,18 @@ public class Top10 {
       for (Tuple2<String,Integer> t2 : debug1) {
          System.out.println("key="+t2._1 + "\t value= " + t2._2);
       }
-
     
       // STEP-5: create a local top-10
-      JavaRDD<SortedMap<Integer, String>> partitions = pairs.mapPartitions(
-         new FlatMapFunction<Iterator<Tuple2<String,Integer>>, SortedMap<Integer, String>>() {
+      JavaRDD<SortedMap<Pair<Integer, String>, String>> partitions = pairs.mapPartitions(
+         new FlatMapFunction<Iterator<Tuple2<String,Integer>>, SortedMap<Pair<Integer, String>, String>>() {
          @Override
-         public Iterator<SortedMap<Integer, String>> call(Iterator<Tuple2<String,Integer>> iter) {
-             SortedMap<Integer, String> top10 = new TreeMap<Integer, String>();
+         public Iterator<SortedMap<Pair<Integer, String>, String>> call(Iterator<Tuple2<String,Integer>> iter) {
+             SortedMap<Pair<Integer, String>, String> top10 = new TreeMap<>();
              while (iter.hasNext()) {
                 Tuple2<String,Integer> tuple = iter.next();
-                top10.put(tuple._2, tuple._1);
+                Pair<Integer, String> p = new Pair<>(tuple._2, tuple._1);
+
+                top10.put(p, tuple._1);
                 // keep only top N 
                 if (top10.size() > 10) {
                    top10.remove(top10.firstKey());
@@ -103,13 +105,13 @@ public class Top10 {
       });
 
       // STEP-6: find a final top-10
-      SortedMap<Integer, String> finaltop10 = new TreeMap<Integer, String>();
-      List<SortedMap<Integer, String>> alltop10 = partitions.collect();
-      for (SortedMap<Integer, String> localtop10 : alltop10) {
+      SortedMap<Pair<Integer, String>, String> finaltop10 = new TreeMap<>();
+      List<SortedMap<Pair<Integer, String>, String>> alltop10 = partitions.collect();
+      for (SortedMap<Pair<Integer, String>, String> localtop10 : alltop10) {
           //System.out.println(tuple._1 + ": " + tuple._2);
           // weight/count = tuple._1
           // catname/URL = tuple._2
-          for (Map.Entry<Integer, String> entry : localtop10.entrySet()) {
+          for (Map.Entry<Pair<Integer, String>, String> entry : localtop10.entrySet()) {
               //   System.out.println(entry.getKey() + "--" + entry.getValue());
               finaltop10.put(entry.getKey(), entry.getValue());
               // keep only top 10 
@@ -118,10 +120,10 @@ public class Top10 {
               }
           }
       }
-    
+
       // STEP_7: emit final top-10
-      for (Map.Entry<Integer, String> entry : finaltop10.entrySet()) {
-         System.out.println(entry.getKey() + "--" + entry.getValue());
+      for (Map.Entry<Pair<Integer, String>, String> entry : finaltop10.entrySet()) {
+         System.out.println(entry.getKey().getLeft() + "--" + entry.getValue());
       }
 
       System.exit(0);
