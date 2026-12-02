@@ -1,5 +1,7 @@
 package org.dataalgorithms.chap03.mapreduce;
 
+import org.dataalgorithms.util.Pair;
+
 import java.io.IOException;
 import java.util.Map;
 import java.util.SortedMap;
@@ -26,7 +28,7 @@ public class TopNMapper extends
    Mapper<Text, IntWritable, NullWritable, Text> {
 
    private int N = 10; // default
-   private SortedMap<Integer, String> top = new TreeMap<Integer, String>();
+   private SortedMap<Pair<Integer, String>, String> top = new TreeMap<Pair<Integer, String>, String>();
 
    @Override
    public void map(Text key, IntWritable value, Context context)
@@ -35,7 +37,11 @@ public class TopNMapper extends
       String keyAsString = key.toString();
       int frequency =  value.get();
       String compositeValue = keyAsString + "," + frequency;
-      top.put(frequency, compositeValue);
+      // we must be able to distinguish keys with ties
+      // so the TreeMap here must have a compound key
+      // not just the frequency
+      Pair<Integer, String> p = new Pair<Integer, String>(frequency, keyAsString);
+      top.put(p, compositeValue);
       // keep only top N
       if (top.size() > N) {
          top.remove(top.firstKey());
