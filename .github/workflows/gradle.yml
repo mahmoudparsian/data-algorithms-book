@@ -12,6 +12,13 @@ on:
     branches: [ "**" ]
   pull_request:
     branches: [ "**" ]
+  # add a scheduled build so that the build badge stays fresh even if the project is let alone for a while
+  # otherwise the build artifacts will expire and the status will change to unknown
+  schedule:
+     - cron: "30 10 * * 0"
+  # allow manually triggering the build from Github at any time
+  workflow_dispatch:
+    inputs: {}
 
 jobs:
   build:
