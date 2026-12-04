@@ -69,14 +69,14 @@ tasks.register('copyJarToAntOutputPathForCompatibility') {
             from 'build/libs/'
             into 'dist/'
             include 'data-algorithms-book.jar'
-	    rename { 
-	       String fileName ->
-	         fileName.replace('-', '_')
-	    }
+            rename { 
+               String fileName ->
+               fileName.replace('-', '_')
+            }
         }
     }
 }
 // make sure that the jar is attempted to be copied whenever the build runs
 tasks.named('build') {
-  finalizedBy('copyJarToAntOutputPathForCompatibility')
+    finalizedBy('copyJarToAntOutputPathForCompatibility')
 }
