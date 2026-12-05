@@ -1,0 +1,2 @@
+file 1: small files are a problem for MapReduce
+each small file becomes one map task file 1

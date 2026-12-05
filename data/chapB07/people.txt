@@ -1,0 +1,6 @@
+Alex,15,USA
+Bob,32,USA
+Jane,17,USA
+Maria,16,Mexico
+Amit,19,India
+Lina,13,USA

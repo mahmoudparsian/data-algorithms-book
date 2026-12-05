@@ -1,0 +1,4 @@
+doc1:fox,jumped,over,the,fence
+doc2:fox,jumped,over,the,dog
+doc3:the,dog,jumped,over,the,fence
+doc4:a,red,fox,and,a,brown,dog
