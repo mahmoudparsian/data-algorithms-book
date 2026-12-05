@@ -11,7 +11,7 @@ of elements in the sample. For definitions and examples, see
 
 * [Data-Intensive Text Processing with MapReduce by Jimmy Lin and Chris Dyer](https://lintool.github.io/MapReduceAlgorithms/ed1n/MapReduce-algorithms.pdf)
 
-* [MapReduce Algorithm Design by Jordan Boyd-Graber](./resources/MapReduce_Algorithm_Design_by_Jordan_Boyd-Graber.pdf)
+* [MapReduce Algorithm Design by Jordan Boyd-Graber](../../../../scala/org/dataalgorithms/chap05/scala/resources/MapReduce_Algorithm_Design_by_Jordan_Boyd-Graber.pdf)
 
 * [Chapter 5 of Data Algorithms book by Mahmoud Parsian](http://shop.oreilly.com/product/0636920033950.do)
 

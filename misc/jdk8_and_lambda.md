@@ -34,7 +34,7 @@ Bonus Chapter                                                                   
 [Chapter B06](../src/main/java/org/dataalgorithms/chapB06/outlierdetection/spark/)| [Outlier Detection](../src/main/java/org/dataalgorithms/chapB06/outlierdetection/spark/)                         | 
 [Chapter B07](../src/main/java/org/dataalgorithms/chapB07/sql/)                   | [SQL on Spark](../src/main/java/org/dataalgorithms/chapB07/sql/)                         | 
 [Chapter B08](../src/main/java/org/dataalgorithms/chapB08/logquery/)              | [Log Query](../src/main/java/org/dataalgorithms/chapB08/logquery/)                         | 
-[Chapter B09](../src/main/java/org/dataalgorithms/chapB09/charcount/)             | [Char Count](../src/main/java/org/dataalgorithms/chapB09/logquery/)                         | 
+[Chapter B09](../src/main/java/org/dataalgorithms/chapB09/charcount/)             | [Char Count](../src/main/java/org/dataalgorithms/chapB08/logquery/spark/)                         | 
 [Chapter B10](../src/main/java/org/dataalgorithms/chapB10/friendrecommendation/)  | [Friend Recommendation](../src/main/java/org/dataalgorithms/chapB10/friendrecommendation/)                         | 
 [Chapter B11](../src/main/java/org/dataalgorithms/chapB11/cartesian/)             | [Cartesian Product](../src/main/java/org/dataalgorithms/chapB11/cartesian/)                         | 
 [Chapter B12](../src/main/java/org/dataalgorithms/chapB12/docwordcount/)          | [Document Word Count](../src/main/java/org/dataalgorithms/chapB12/docwordcount/)                         | 

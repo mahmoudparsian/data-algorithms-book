@@ -1,4 +1,4 @@
-<img src="./dna-structure.jpg">
+<img src="./spark/dna-structure.jpg">
 
 DNA Base Counting
 =================
