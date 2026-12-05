@@ -1,67 +1,75 @@
-// please ensure you are using Java 1.8 to use this Gradle
-// if having issues on your machine, consider to install dependencies mentioned in setenv.sh and fill in that file with the relevant paths, and either replace this file with a 1-line ant bridge (`ant.importBuild 'build.xml'`, https://docs.gradle.org/2.1/userguide/ant.html#:~:text=ant.importBuild ) or follow directions in misc/ant/how_to_build_with_ant.md , misc/maven/how_to_build_with_maven.md
+// Gradle build for the Data Algorithms book: Spark 4.3.0, Scala 2.13, Java 17+
+// (same dependencies as pom.xml).  Build with: ./gradlew build
+// Output: build/libs/data-algorithms-book.jar (also copied to dist/data_algorithms_book.jar)
 plugins {
     id 'java-library'
     id 'scala'
 }
 
-repositories {
-    mavenLocal()
-    maven {
-        url = uri('https://repos.spark-packages.org')
-    }
+ext.sparkVersion = '4.3.0'
+ext.scalaClassifier = '2.13'
+ext.scalaVersion = '2.13.18'
 
-    maven {
-        url = uri('https://repo.maven.apache.org/maven2/')
-    }
+repositories {
+    mavenCentral()
 }
 
 dependencies {
-    api 'com.github.scopt:scopt_2.10:3.2.0'
-    api 'net.sf.jung:jung-graph-impl:2.1.1'
-    api 'net.sf.jung:jung-api:2.1.1'
-    api 'net.sf.jung:jung-algorithms:2.1.1'
-    api 'org.scala-lang:scala-library:2.12.15'
-    api 'log4j:log4j:1.2.17'
-    api 'commons-cli:commons-cli:1.3'
-    api 'commons-collections:commons-collections:3.2.2'
-    api 'commons-configuration:commons-configuration:1.10'
-    api 'commons-daemon:commons-daemon:1.0.15'
-    api 'commons-io:commons-io:2.10.0'
-    api 'org.apache.commons:commons-lang3:3.4'
-    api 'commons-httpclient:commons-httpclient:3.1'
-    api 'org.hamcrest:hamcrest-all:1.3'
-    api 'junit:junit:4.13.2'
-    api 'commons-lang:commons-lang:2.6'
-    api 'org.apache.spark:spark-core_2.12:3.2.0'
-    api 'org.anarres.lzo:lzo-hadoop:1.0.0'
-    api 'edu.umd:cloud9:1.3.2'
-    api 'info.bliki.wiki:bliki-core:3.0.19'
-    api 'org.apache.hadoop:hadoop-common:2.10.1'
-    api 'org.apache.hadoop:hadoop-core:1.2.1'
-    api 'org.apache.hadoop:hadoop-client:2.10.1'
-    api 'org.scala-tools.archetypes:scala-archetype-simple:1.3'
-    api 'graphframes:graphframes:0.8.1-spark3.0-s_2.12'
-    api 'com.typesafe.scala-logging:scala-logging-slf4j_2.11:2.1.2'
-    api 'com.typesafe.scala-logging:scala-logging-api_2.11.0-RC3:2.0.1'
-    compileOnly 'org.apache.spark:spark-mllib_2.12:3.2.0'
-    compileOnly 'org.apache.spark:spark-sql_2.12:3.2.0'
-    compileOnly 'org.apache.spark:spark-yarn_2.12:3.2.0'
+    // Spark 4.3.0 (and the Hadoop 3.5.0 client it ships with) are provided by spark-submit;
+    // the MapReduce programs run in Hadoop local mode with $SPARK_HOME/jars/* on the classpath
+    compileOnly "org.scala-lang:scala-library:$scalaVersion"
+    compileOnly "org.apache.spark:spark-core_$scalaClassifier:$sparkVersion"
+    compileOnly "org.apache.spark:spark-sql_$scalaClassifier:$sparkVersion"
+    compileOnly "org.apache.spark:spark-mllib_$scalaClassifier:$sparkVersion"
+    compileOnly "org.apache.spark:spark-yarn_$scalaClassifier:$sparkVersion"
+    compileOnly 'commons-lang:commons-lang:2.6'
+
+    // not in Spark: add these jars to spark-submit with --jars (see README)
+    api 'org.apache.commons:commons-math:2.2'
+    api('edu.umd:cloud9:1.3.2') { transitive = false }
+
+    testImplementation "org.scala-lang:scala-library:$scalaVersion"
+    testImplementation "org.apache.spark:spark-core_$scalaClassifier:$sparkVersion"
+    testImplementation 'commons-lang:commons-lang:2.6'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.hamcrest:hamcrest-all:1.3'
 }
 
 group = 'org.dataalgorithms'
 description = 'data-algorithms-book'
-java.sourceCompatibility = JavaVersion.VERSION_1_8
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+// compile src/main/java and src/main/scala together (joint compilation), like pom.xml
+sourceSets {
+    main {
+        java { srcDirs = [] }
+        scala { srcDirs = ['src/main/java', 'src/main/scala'] }
+    }
+    test {
+        java { srcDirs = [] }
+        scala { srcDirs = ['src/test/java'] }
+    }
+}
 
 tasks.withType(JavaCompile) {
     options.encoding = 'UTF-8'
+    options.release = 17
+}
+
+tasks.withType(ScalaCompile) {
+    scalaCompileOptions.encoding = 'UTF-8'
+    scalaCompileOptions.additionalParameters = ['-release', '17', '-language:postfixOps']
 }
 
 tasks.withType(Javadoc) {
     options.encoding = 'UTF-8'
 }
 
-// the alternative ant build (build.xml, run by `ant`) would output `dist/data_algorithms_book.jar`, so let's drop a copy of our built jar there in case someone expects it there
+// the older Ant build wrote `dist/data_algorithms_book.jar`, so let's drop a copy of our built jar there in case someone expects it there
 tasks.register('copyJarToAntOutputPathForCompatibility') {
     group = 'build'
     doLast {
@@ -69,10 +77,15 @@ tasks.register('copyJarToAntOutputPathForCompatibility') {
             from 'build/libs/'
             into 'dist/'
             include 'data-algorithms-book.jar'
-            rename { 
+            rename {
                String fileName ->
                fileName.replace('-', '_')
             }
+        }
+        // the jars that are not in Spark (cloud9, commons-math), for scripts/run_*.sh
+        copy {
+            from configurations.runtimeClasspath
+            into 'dist/lib/'
         }
     }
 }

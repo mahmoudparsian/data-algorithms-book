@@ -1,92 +1,47 @@
 #---------------------------------------------------
-# This is an example to set environment variables 
-# for compiling/running MapReduce and Spark programs
-#---------------------------------------------------
+# This is an example to set environment variables
+# for building and running the programs of the
+# Data Algorithms book on Spark 4.3.0.
 #
-# IMPORTANT NOTE: You should update your script 
-# accordingly, where ever you see "mparsian", 
-# please change it to your installed directories.
+#   usage: source setenv.sh
+#
+# IMPORTANT NOTE: update the directories below to
+# your installed directories.
+#
+# Hadoop is not needed on your computer: the MapReduce
+# programs run in Hadoop's local mode with the Hadoop
+# jars of Spark (see misc/running_the_programs.md).
 #---------------------------------------------------
 
-
-#-----------------
-# set Java as jdk8
-#-----------------
-
+#-----------------------
+# set Java (17 or later)
+#-----------------------
 # macbook:
-export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk-1.8.jdk/Contents/Home"
-
+# export JAVA_HOME="/Library/Java/JavaVirtualMachines/jdk-17.jdk/Contents/Home"
 # linux:
-# export JAVA_HOME=/usr/java/jdk8
-
+# export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
 echo "JAVA_HOME=$JAVA_HOME"
-#
 
-#--------
-# set ant 
-#--------
-export ANT_HOME="/Users/mparsian/Downloads/ant-1.10.12"
-echo "ANT_HOME=$ANT_HOME"
-#
-
-#----------
-# set scala 
-#----------
-export SCALA_HOME="/Users/mparsian/Downloads/scala-2.12.15"
-echo "SCALA_HOME=$SCALA_HOME"
-
-#----------
-# set Maven 
-#----------
-export MAVEN_HOME="/Users/mparsian/Downloads/maven-3.8.3"
-echo "MAVEN_HOME=$MAVEN_HOME"
-
-#---------------------------------------
-# set your spark and hadoop environments
-#---------------------------------------
-export SPARK_HOME=/Users/mparsian/spark-3.2.0
-export HADOOP_HOME=/Users/mparsian/Downloads/hadoop-2.10.1
-export HADOOP_CONF_DIR=${HADOOP_HOME}/etc/hadoop
-export YARN_CONF_DIR=${HADOOP_HOME}/etc/hadoop
+#-----------------
+# set Spark 4.3.0
+#-----------------
+export SPARK_HOME="${SPARK_HOME:-$HOME/spark-4.3.0}"
+echo "SPARK_HOME=$SPARK_HOME"
 
 #---------
 # set PATH
 #---------
-export PATH=${MAVEN_HOME}/bin:${SCALA_HOME}/bin:${JAVA_HOME}/bin:${ANT_HOME}/bin:${HADOOP_HOME}/bin:$PATH
+export PATH=${SPARK_HOME}/bin:$PATH
+if [ -n "$JAVA_HOME" ]; then
+    export PATH=${JAVA_HOME}/bin:$PATH
+fi
 echo "PATH=$PATH"
-#
-BOOK_HOME="/Users/mparsian/max/zmp/github/data-algorithms-book"
-CLASSPATH=.:$JAVA_HOME/lib/dt.jar:$JAVA_HOME/lib/tools.jar
-CLASSPATH=$CLASSPATH:$HADOOP_CONF_DIR
-#
-jars=`find ${BOOK_HOME}/lib -name '*.jar'`
-for j in $jars ; do
-	CLASSPATH=$CLASSPATH:$j
-done
-#
-#
-jars=`find ${HADOOP_HOME}/ -name '*.jar'`
-for j in $jars ; do
-	CLASSPATH=$j:$CLASSPATH
-done
-#
-#
-jars=`find ${SCALA_HOME}/lib -name '*.jar'`
-for j in $jars ; do
-	CLASSPATH=$j:$CLASSPATH
-done
-#
-#
-jars=`find ${ANT_HOME}/lib -name '*.jar'`
-for j in $jars ; do
-    CLASSPATH=$j:$CLASSPATH
-done
-#
-CLASSPATH=${BOOK_HOME}/dist/data_algorithms_book.jar:$CLASSPATH
-CLASSPATH=$HADOOP_CONF_DIR:$CLASSPATH
-#
-#-------------------
-# finalize CLASSPATH
-#-------------------
-export CLASSPATH=$CLASSPATH
-export HADOOP_CLASSPATH=$CLASSPATH
+
+#----------------------------------------------------------
+# build with one of:
+#    scripts/build_with_maven.sh
+#    scripts/build_with_ant.sh
+#    ./gradlew build
+# then run programs with scripts/run_spark.sh and
+# scripts/run_mapreduce.sh
+#----------------------------------------------------------
