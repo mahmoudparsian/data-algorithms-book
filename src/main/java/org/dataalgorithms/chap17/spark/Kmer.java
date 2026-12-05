@@ -60,7 +60,7 @@ public class Kmer {
        
       // STEP-3: read all transactions from HDFS and create the first RDD                   
       JavaRDD<String> records = ctx.textFile(fastqFileName, 1);
-      records.saveAsTextFile("/kmers/output/1");
+      records.saveAsTextFile("kmers/output/1");
 
       // JavaRDD<T> filter(Function<T,Boolean> f)
       // Return a new RDD containing only the elements that satisfy a predicate.
@@ -100,7 +100,7 @@ public class Kmer {
             return list.iterator();
          }
       });    
-      kmers.saveAsTextFile("/kmers/output/2");
+      kmers.saveAsTextFile("kmers/output/2");
     
       // STEP-5: combine/reduce frequent kmers
       JavaPairRDD<String, Integer> kmersGrouped = kmers.reduceByKey(new Function2<Integer, Integer, Integer>() {
@@ -109,7 +109,7 @@ public class Kmer {
             return i1 + i2;
          }
       });    
-      kmersGrouped.saveAsTextFile("/kmers/output/3");
+      kmersGrouped.saveAsTextFile("kmers/output/3");
     
       // now, we have: (K=kmer,V=frequency)
       // next step is find the top-N kmers

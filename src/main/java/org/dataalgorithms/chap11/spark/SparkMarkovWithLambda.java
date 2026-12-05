@@ -143,7 +143,7 @@ public class SparkMarkovWithLambda implements Serializable {
       // STEP-2: convert input into RDD<String> where each element is an input record
       JavaSparkContext ctx = new JavaSparkContext();
       JavaRDD<String> records = ctx.textFile(inputPath, 1);
-      records.saveAsTextFile("/output/2");
+      records.saveAsTextFile("output/2");
 
       // You may optionally partition RDD
       // public JavaRDD<T> coalesce(int N)
@@ -176,7 +176,7 @@ public class SparkMarkovWithLambda implements Serializable {
           Tuple2<Long,Integer> V = new Tuple2<Long,Integer>(date, amount);
           return new Tuple2<String,Tuple2<Long,Integer>>(tokens[0], V);
       });
-      kv.saveAsTextFile("/output/3");
+      kv.saveAsTextFile("output/3");
 
       // STEP-4: Group transactions by customerID: apply groupByKey() 
       //         to the output of STEP-2, result will be:
@@ -184,7 +184,7 @@ public class SparkMarkovWithLambda implements Serializable {
       //           K2: customerID
       //           V2: Iterable<Tuple2<purchaseDate, Amount>>
       JavaPairRDD<String, Iterable<Tuple2<Long,Integer>>> customerRDD = kv.groupByKey();
-      customerRDD.saveAsTextFile("/output/4");
+      customerRDD.saveAsTextFile("output/4");
 
       // STEP-5: Create Markov "state sequence": State1, State2, ..., StateN
       //         mapValues() of JavaPairRDD<K2,V2> and generate JavaPairRDD<K4, V4>
@@ -203,7 +203,7 @@ public class SparkMarkovWithLambda implements Serializable {
           List<String> stateSequence1 = toStateSequence(list);
           return stateSequence1;
       }); 
-      stateSequence.saveAsTextFile("/output/5");
+      stateSequence.saveAsTextFile("output/5");
 
       // STEP-6: Generate Markov State Transition
       //          Input is JavaPairRDD<K4, V4> pairs 
@@ -243,12 +243,12 @@ public class SparkMarkovWithLambda implements Serializable {
           }
           return mapperOutput.iterator();
       });
-       model.saveAsTextFile("/output/6.1");
+       model.saveAsTextFile("output/6.1");
     
        // combine/reduce frequent (fromState, toState)
        JavaPairRDD<Tuple2<String,String>, Integer> markovModel = 
            model.reduceByKey((Integer i1, Integer i2) -> i1 + i2);
-       markovModel.saveAsTextFile("/output/6.2");    
+       markovModel.saveAsTextFile("output/6.2");    
 
        // STEP-7: emit final output
        // convert markovModel into "<fromState><,><toState><TAB><count>"
@@ -257,7 +257,7 @@ public class SparkMarkovWithLambda implements Serializable {
        // Return a new RDD by applying a function to all elements of this RDD.
        JavaRDD<String> markovModelFormatted = 
           markovModel.map((Tuple2<Tuple2<String,String>, Integer> t) -> t._1._1 + "," + t._1._2 + "\t" + t._2);
-       markovModelFormatted.saveAsTextFile("/output/6.3");
+       markovModelFormatted.saveAsTextFile("output/6.3");
        
        // done
        ctx.close();

@@ -56,7 +56,7 @@ public class TestCartesian {
       JavaPairRDD<Tuple2<String,String>, Tuple2<String,String>> cart = R.cartesian(S);
 
       // save the result
-      cart.saveAsTextFile("/output/z");
+      cart.saveAsTextFile("output/z");
 
       // done
       ctx.close();

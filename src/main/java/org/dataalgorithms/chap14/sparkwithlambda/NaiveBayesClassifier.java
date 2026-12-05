@@ -90,7 +90,7 @@ public class NaiveBayesClassifier implements java.io.Serializable {
       final Broadcast<Map<Tuple2<String,String>, Double>> broadcastClassifier = ctx.broadcast(classifier);
       // we need all classifications classes, which was created by the 
       // BuildNaiveBayesClassifier class.
-      JavaRDD<String> classesRDD = ctx.textFile("/naivebayes/classes", 1);
+      JavaRDD<String> classesRDD = ctx.textFile("naivebayes/classes", 1);
       List<String> CLASSES = classesRDD.collect();
       final Broadcast<List<String>> broadcastClasses = ctx.broadcast(CLASSES);
       
@@ -141,7 +141,7 @@ public class NaiveBayesClassifier implements java.io.Serializable {
           return new Tuple2<String,String>(rec, selectedClass);
       }); 
          
-      classified.saveAsTextFile("/output/classified");
+      classified.saveAsTextFile("output/classified");
       
       // done
       ctx.close();     

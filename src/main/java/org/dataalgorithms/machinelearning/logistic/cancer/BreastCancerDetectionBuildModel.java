@@ -103,12 +103,13 @@ public final class BreastCancerDetectionBuildModel {
         trainingData.cache(); 
         
         // Create a Logistic Regression learner which uses the LBFGS optimizer.
-        // NOTE: the following params needs to be adjsted
+        // Spark 3+: the no-argument constructor is no longer public; these are its
+        // default values (as in Spark 2.x)
         LogisticRegressionWithSGD learner = new LogisticRegressionWithSGD(
-           1.0d, // double stepSize, 
-           1,    // int regParam, 
-           0.1d, //double miniBatchFraction, 
-           1.0d  //double arg3
+           1.0d,  // double stepSize
+           100,   // int numIterations
+           0.01d, // double regParam
+           1.0d   // double miniBatchFraction
         );
 
         // Run the actual learning algorithm on the training data.

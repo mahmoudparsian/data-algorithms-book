@@ -52,7 +52,7 @@ object MeanMonoidizedUsingReduceByKey {
       (tokens(0), (tokens(1).toInt, 1))
     })
 
-    val reduced = monoid.reduceByKey { case (a, b) => (a._1 + b._1, a._2 + b._2) }
+    val reduced = monoid.reduceByKey((a, b) => (a._1 + b._1, a._2 + b._2))
     val result = reduced.mapValues(f => f._1.toDouble / f._2)
 
     // For debugging

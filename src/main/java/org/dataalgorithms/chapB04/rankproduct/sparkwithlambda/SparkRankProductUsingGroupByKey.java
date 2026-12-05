@@ -319,7 +319,7 @@ public class SparkRankProductUsingGroupByKey {
                 }  
                 return list;
         }); 
-        String debugPath = "/biomarker/output/rnae/debug";
+        String debugPath = "biomarker/output/rnae/debug";
  	deleteDirectoryAndIgnoreException(debugPath);
         debugRDD.coalesce(1,true).saveAsTextFile(debugPath);      
         //// END DEBUG

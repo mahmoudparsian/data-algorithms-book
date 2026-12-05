@@ -29,7 +29,9 @@ public class Util {
     public static JavaSparkContext createJavaSparkContext(boolean useYARN) {
         JavaSparkContext context;
         if (useYARN) {
-            context = new JavaSparkContext("yarn-cluster", "Rank Product");
+            // Spark 2+: the "yarn-cluster" master URL was removed; the master comes from
+            // spark-submit (--master yarn --deploy-mode cluster on a YARN cluster)
+            context = new JavaSparkContext(new SparkConf().setAppName("Rank Product"));
         }
         else {
             // use for NON-YARN env.

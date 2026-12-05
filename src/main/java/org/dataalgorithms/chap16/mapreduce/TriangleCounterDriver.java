@@ -51,7 +51,7 @@ public class TriangleCounterDriver extends Configured implements Tool {
         job1.setInputFormatClass(TextInputFormat.class);
         job1.setOutputFormatClass(SequenceFileOutputFormat.class);
         FileInputFormat.addInputPath(job1, new Path(args[0]));
-        FileOutputFormat.setOutputPath(job1, new Path("/triangles/tmp1"));
+        FileOutputFormat.setOutputPath(job1, new Path("triangles/tmp1"));
 
         // key = PairOfLongs
         // value = Long
@@ -66,8 +66,8 @@ public class TriangleCounterDriver extends Configured implements Tool {
         job2.setReducerClass(TriadsReducer.class);
         job2.setInputFormatClass(SequenceFileInputFormat.class);
         job2.setOutputFormatClass(TextOutputFormat.class);
-        FileInputFormat.setInputPaths(job2, new Path("/triangles/tmp1"));
-        FileOutputFormat.setOutputPath(job2, new Path("/triangles/tmp2"));
+        FileInputFormat.setInputPaths(job2, new Path("triangles/tmp1"));
+        FileOutputFormat.setOutputPath(job2, new Path("triangles/tmp2"));
 
         Job job3 = new Job(getConf());
         job3.setJobName("count");
@@ -80,7 +80,7 @@ public class TriangleCounterDriver extends Configured implements Tool {
         job3.setReducerClass(UniqueTriadsReducer.class);
         job3.setInputFormatClass(KeyValueTextInputFormat.class);
         job3.setOutputFormatClass(TextOutputFormat.class);
-        FileInputFormat.setInputPaths(job3, new Path("/triangles/tmp2"));
+        FileInputFormat.setInputPaths(job3, new Path("triangles/tmp2"));
         FileOutputFormat.setOutputPath(job3, new Path(args[1]));
 
         int status = job1.waitForCompletion(true) ? 0 : 1;

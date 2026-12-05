@@ -72,7 +72,7 @@ public class NaiveBayesClassifierBuilder implements java.io.Serializable {
 
       // STEP-3: read training data
       JavaRDD<String> training = ctx.textFile(trainingDataFilename, 1);   
-      training.saveAsTextFile("/output/1");
+      training.saveAsTextFile("output/1");
       // get the training data size, which will be 
       // used in calculating the conditional probabilities 
       long trainingDataSize = training.count();
@@ -98,7 +98,7 @@ public class NaiveBayesClassifierBuilder implements java.io.Serializable {
             // token[n] = classification
             int classificationIndex = tokens.length -1;
             String theClassification = tokens[classificationIndex];
-            for(int i=0; i < (classificationIndex-1); i++) {
+            for(int i=0; i < classificationIndex; i++) { // every attribute A1..An (was: classificationIndex-1, which skipped An)
                Tuple2<String,String> K = new Tuple2<String,String>(tokens[i], theClassification);
                result.add(new Tuple2<Tuple2<String,String>,Integer>(K, 1));
             }
@@ -108,7 +108,7 @@ public class NaiveBayesClassifierBuilder implements java.io.Serializable {
             return result.iterator();
          }
       });    
-      pairs.saveAsTextFile("/output/2");
+      pairs.saveAsTextFile("output/2");
       
       
       // STEP-4: implement reduce() function to all elements of training data 
@@ -119,7 +119,7 @@ public class NaiveBayesClassifierBuilder implements java.io.Serializable {
             return i1 + i2;
          }
       });      
-      counts.saveAsTextFile("/output/3");
+      counts.saveAsTextFile("output/3");
       
       // STEP-5: collect reduced data as Map
       // java.util.Map<K,V> collectAsMap()
@@ -161,7 +161,7 @@ public class NaiveBayesClassifierBuilder implements java.io.Serializable {
       // Distribute a local Scala collection to form an RDD.      
       List<Tuple2<PairOfStrings, DoubleWritable>> list  =  toWritableList(PT);
       JavaPairRDD<PairOfStrings, DoubleWritable> ptRDD = ctx.parallelizePairs(list);   
-      ptRDD.saveAsHadoopFile("/naivebayes/pt",              // name of path
+      ptRDD.saveAsHadoopFile("naivebayes/pt",              // name of path
                           PairOfStrings.class,              // key class
                           DoubleWritable.class,             // value class
                           SequenceFileOutputFormat.class    // output format class
@@ -170,7 +170,7 @@ public class NaiveBayesClassifierBuilder implements java.io.Serializable {
       // STEP 7.2: save the Classification List (CLASSIFICATIONS)
       // List<Text> writableClassifications = toWritableList(CLASSIFICATIONS);
       JavaRDD<String> classificationsRDD = ctx.parallelize(CLASSIFICATIONS);
-      classificationsRDD.saveAsTextFile("/naivebayes/classes"); // name of path
+      classificationsRDD.saveAsTextFile("naivebayes/classes"); // name of path
 
       // done
       ctx.close();    

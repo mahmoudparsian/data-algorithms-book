@@ -155,7 +155,7 @@ public class AllVersusAllCorrelation implements java.io.Serializable {
        
       // STEP-3: read all transactions from HDFS and create the first RDD                   
       JavaRDD<String> biosets = readBiosets(ctx, list);
-      biosets.saveAsTextFile("/output/1");
+      biosets.saveAsTextFile("output/1");
 
       // JavaRDD<T> filter(Function<T,Boolean> f)
       // Return a new RDD containing only the elements that satisfy a predicate.
@@ -169,7 +169,7 @@ public class AllVersusAllCorrelation implements java.io.Serializable {
               return false; // do not return these records
           }
       });
-      filtered.saveAsTextFile("/output/2");
+      filtered.saveAsTextFile("output/2");
       
       // PairMapFunction<T, K, V>     
       // T => Tuple2<K, V> = Tuple2<gene, Tuple2<patientID, value>>
@@ -184,15 +184,15 @@ public class AllVersusAllCorrelation implements java.io.Serializable {
           Tuple2<String,Double> V = new Tuple2<String,Double>(tokens[2], Double.valueOf(tokens[3]));
           return new Tuple2<String,Tuple2<String,Double>>(tokens[0], V);
       });    
-      pairs.saveAsTextFile("/output/3");
+      pairs.saveAsTextFile("output/3");
     
       // STEP-5: group
       JavaPairRDD<String, Iterable<Tuple2<String,Double>>>  grouped = pairs.groupByKey();
-      grouped.saveAsTextFile("/output/4");
+      grouped.saveAsTextFile("output/4");
       // grouped = (K, V)
       // K = gene
       // V = Iterable<Tuple2<patientID,value>>
-       grouped.saveAsTextFile("/output/5");
+       grouped.saveAsTextFile("output/5");
      
            
       
@@ -202,7 +202,7 @@ public class AllVersusAllCorrelation implements java.io.Serializable {
     JavaPairRDD< Tuple2<String, Iterable<Tuple2<String,Double>>>,
                  Tuple2<String, Iterable<Tuple2<String,Double>>>
                > cart = grouped.cartesian(grouped);
-    cart.saveAsTextFile("/output/6");
+    cart.saveAsTextFile("output/6");
     // cart = 
     //        (g1, g1), (g1, g2),  (g1, g3), (g1, g4)     
     //        (g2, g1), (g2, g2),  (g2, g3), (g2, g4)     
@@ -231,7 +231,7 @@ public class AllVersusAllCorrelation implements java.io.Serializable {
                      return false; // do not return these records
                  }
       });
-      filtered2.saveAsTextFile("/output/7");    
+      filtered2.saveAsTextFile("output/7");    
       
 
       
@@ -290,7 +290,7 @@ public class AllVersusAllCorrelation implements java.io.Serializable {
                         );
                 }
             });
-    finalresult.saveAsTextFile("/output/corr");          
+    finalresult.saveAsTextFile("output/corr");          
     
     // done
     ctx.close();

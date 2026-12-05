@@ -28,7 +28,7 @@ object ScalaKMeans {
     val input = args(0)
     val k = args(1).toInt
     val iterations = args(2).toInt
-    val runs = if (args.length >= 3) args(3).toInt else 1
+    val runs = if (args.length >= 4) args(3).toInt else 1
 
     val lines = sc.textFile(input)
     

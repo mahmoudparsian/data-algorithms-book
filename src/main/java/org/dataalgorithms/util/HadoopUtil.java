@@ -51,6 +51,10 @@ public class HadoopUtil {
          return;
       }
       FileSystem fs = FileSystem.get(conf);
+      if (!fs.exists(new Path(hdfsJarDirectory))) {
+         // no such directory (for example, in Hadoop's local mode): the jars are on the classpath
+         return;
+      }
       List<FileStatus> jars = getDirectoryListing(hdfsJarDirectory, fs);
       for (FileStatus jar : jars) {
          Path jarPath = jar.getPath();

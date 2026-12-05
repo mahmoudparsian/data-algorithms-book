@@ -3,7 +3,7 @@ import sys
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        print "Usage: SparkSecondarySort [sparkmaster] [file]"
+        print("Usage: SparkSecondarySort [sparkmaster] [file]")
         sys.exit(-1)
     master = sys.argv[1]
     sc = SparkContext(master, "SparkSecondarySort")
@@ -16,4 +16,4 @@ if __name__ == "__main__":
     output = groups.mapValues(lambda x: sorted(x)).collect()
 
     for elem in output:
-        print elem
+        print(elem)

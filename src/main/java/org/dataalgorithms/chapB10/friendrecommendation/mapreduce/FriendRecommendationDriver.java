@@ -61,7 +61,7 @@ public class FriendRecommendationDriver  extends Configured implements Tool {
        job1.setOutputFormatClass(SequenceFileOutputFormat.class);
     
        FileInputFormat.setInputPaths(job1, new Path(inputPath));
-       FileOutputFormat.setOutputPath(job1, new Path("/tmp/intermediate"));
+       FileOutputFormat.setOutputPath(job1, new Path("tmp/intermediate"));
        job1.waitForCompletion(true);
 
 
@@ -89,7 +89,7 @@ public class FriendRecommendationDriver  extends Configured implements Tool {
        job2.setInputFormatClass(SequenceFileInputFormat.class);
        job2.setOutputFormatClass(TextOutputFormat.class);
     
-       FileInputFormat.setInputPaths(job2, new Path("/tmp/intermediate"));
+       FileInputFormat.setInputPaths(job2, new Path("tmp/intermediate"));
        FileOutputFormat.setOutputPath(job2, new Path(outputPath)); 
        boolean status2 = job2.waitForCompletion(true);
        theLogger.info("run2(): status2="+status2);

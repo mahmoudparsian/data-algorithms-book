@@ -245,7 +245,7 @@ public class MovieRecommendationsWithJoin {
       System.out.println("debug5 key="+t2._1 + "\t value="+t2._2);
     }
     
-    corr.saveAsTextFile("/movies/output");
+    corr.saveAsTextFile("movies/output");
     System.exit(0);
   }
 

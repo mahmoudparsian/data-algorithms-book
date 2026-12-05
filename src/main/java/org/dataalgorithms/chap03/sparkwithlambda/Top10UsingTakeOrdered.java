@@ -61,7 +61,7 @@ public class Top10UsingTakeOrdered implements Serializable {
       //    input record format:
       //        <string-key><,><integer-value-count>
       JavaRDD<String> lines = ctx.textFile(inputPath, 1);
-      lines.saveAsTextFile("/output/1");
+      lines.saveAsTextFile("output/1");
 
       // STEP-4: partition RDD
       // public JavaRDD<T> coalesce(int numPartitions)
@@ -75,11 +75,11 @@ public class Top10UsingTakeOrdered implements Serializable {
           String[] tokens = s.split(","); // url,789
           return new Tuple2<String,Integer>(tokens[0], Integer.parseInt(tokens[1]));
       });
-      kv.saveAsTextFile("/output/2");
+      kv.saveAsTextFile("output/2");
 
       // STEP-6: reduce frequent K's
       JavaPairRDD<String, Integer> uniqueKeys = kv.reduceByKey((Integer i1, Integer i2) -> i1 + i2);
-      uniqueKeys.saveAsTextFile("/output/3");
+      uniqueKeys.saveAsTextFile("output/3");
 
       // STEP-7: find final top-N by calling takeOrdered()
       List<Tuple2<String, Integer>> topNResult = uniqueKeys.takeOrdered(N, MyTupleComparator.INSTANCE);
