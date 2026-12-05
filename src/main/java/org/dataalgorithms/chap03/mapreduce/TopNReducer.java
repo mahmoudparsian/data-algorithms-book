@@ -1,5 +1,7 @@
 package org.dataalgorithms.chap03.mapreduce;
 
+import org.dataalgorithms.util.Pair;
+
 import java.io.IOException;
 import java.util.SortedMap;
 import java.util.TreeMap;
@@ -20,11 +22,11 @@ import org.apache.hadoop.mapreduce.Reducer;
  * @author Mahmoud Parsian
  *
  */
-public class TopNReducer  extends
+public class TopNReducer extends
    Reducer<NullWritable, Text, IntWritable, Text> {
 
    private int N = 10; // default
-   private SortedMap<Integer, String> top = new TreeMap<Integer, String>();
+   private SortedMap<Pair<Integer, String>, String> top = new TreeMap<Pair<Integer, String>, String>();
 
    @Override
    public void reduce(NullWritable key, Iterable<Text> values, Context context) 
@@ -34,7 +36,8 @@ public class TopNReducer  extends
          String[] tokens = valueAsString.split(",");
          String url = tokens[0];
          int frequency =  Integer.parseInt(tokens[1]);
-         top.put(frequency, url);
+         Pair<Integer, String> p = new Pair<Integer, String>(frequency, url);
+         top.put(p, url);
          // keep only top N
          if (top.size() > N) {
             top.remove(top.firstKey());
@@ -42,9 +45,9 @@ public class TopNReducer  extends
       }
       
       // emit final top N
-        List<Integer> keys = new ArrayList<Integer>(top.keySet());
+        List<Pair<Integer, String>> keys = new ArrayList<Pair<Integer, String>>(top.keySet());
         for(int i=keys.size()-1; i>=0; i--){
-         context.write(new IntWritable(keys.get(i)), new Text(top.get(keys.get(i))));
+         context.write(new IntWritable(keys.get(i).getLeft()), new Text(top.get(keys.get(i))));
       }
    }
    
