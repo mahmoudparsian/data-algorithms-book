@@ -8,6 +8,7 @@ name: tests
 
 on:
   push:
+    branches: [master]     # pull requests are tested by the pull_request event
   pull_request:
   workflow_dispatch:
   # weekly, so the badge shows whether the build still works (Maven Central, GitHub images)
@@ -17,6 +18,7 @@ on:
 jobs:
   build-and-run:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:

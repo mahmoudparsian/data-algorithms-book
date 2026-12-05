@@ -35,6 +35,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import time
@@ -92,6 +93,20 @@ def substitute(arg, out):
     return arg.replace("{out}", str(out)).replace("{root}", str(ROOT))
 
 
+def run(cmd, cwd, env, timeout):
+    """run cmd (stdin: /dev/null); on timeout kill its whole process group (the launcher
+    script and the JVM it started), so a hanging program cannot slow down the next ones"""
+    proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True, start_new_session=True)
+    try:
+        out, err = proc.communicate(timeout=timeout)
+        return subprocess.CompletedProcess(cmd, proc.returncode, out, err)
+    except subprocess.TimeoutExpired:
+        os.killpg(proc.pid, signal.SIGKILL)
+        out, err = proc.communicate()
+        return subprocess.CompletedProcess(cmd, 1, out, f"{err}\nTIMEOUT after {timeout}s (killed)")
+
+
 def launcher(path, cfg):
     if "launcher" in cfg:
         return cfg["launcher"]
@@ -107,7 +122,7 @@ def main():
     ap.add_argument("words", nargs="*", help="only programs whose name contains one of these words")
     ap.add_argument("--all", action="store_true", help="also run programs that need a cluster")
     ap.add_argument("--list", action="store_true", help="list the programs, do not run them")
-    ap.add_argument("--timeout", type=int, default=600)
+    ap.add_argument("--timeout", type=int, default=300, help="seconds per program (default 300)")
     opts = ap.parse_args()
 
     programs = find_programs()
@@ -152,13 +167,8 @@ def main():
         else:
             cmd = [str(ROOT / "scripts" / f"run_{kind}.sh"), c, *args]
         start = time.time()
-        try:
-            p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=opts.timeout,
-                               env={**os.environ, **cfg.get("env", {})})
-            ok = p.returncode == 0 and not FAILURE.search(p.stdout + "\n" + p.stderr)
-        except subprocess.TimeoutExpired as e:
-            p = subprocess.CompletedProcess(cmd, 1, str(e.stdout), f"TIMEOUT {opts.timeout}s")
-            ok = False
+        p = run(cmd, cwd, {**os.environ, **cfg.get("env", {})}, opts.timeout)
+        ok = p.returncode == 0 and not FAILURE.search(p.stdout + "\n" + p.stderr)
         print(f"{'ok  ' if ok else 'FAIL'} {time.time() - start:5.0f}s  {c}", flush=True)
         (OUT / f"{c}.stdout").write_text(p.stdout)
         if ok:

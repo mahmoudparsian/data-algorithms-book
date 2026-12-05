@@ -79,7 +79,7 @@ Program code was changed only to fix bugs and APIs removed from Spark, Scala or 
     (it failed); the breast-cancer and spam models were trained for 1 iteration
     instead of 100 (the cancer model now classifies all 8 sample queries correctly);
   * `ScalaKMeans` read a 4th argument when only 3 were given;
-  * `HadoopUtil.addJarsToDistributedCache()` failed when `/lib/` does not exist.
+  * `HadoopUtil.addJarsToDistributedCache()` in Hadoop's local mode: failed when `/lib/` does not exist, and on Linux added every file of the system `/lib` to each job; it now adds only `.jar` files, and nothing in local mode.
 * **Absolute HDFS paths** such as `saveAsTextFile("/output/1")` (debug outputs in
   about 25 programs) are now relative (`"output/1"`): on HDFS they go to your home
   directory, locally to the current directory. Run a program again after deleting
