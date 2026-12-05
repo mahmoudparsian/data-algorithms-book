@@ -1,0 +1,4 @@
+Sunny,Cool,High,Strong
+Overcast,Mild,Normal,Weak
+Rain,Hot,High,Weak
+Sunny,Hot,Normal,Weak

@@ -1,0 +1,59 @@
+# Build the book's programs with Maven, Gradle and Ant, then run every program
+# (Spark Java/Scala, MapReduce in Hadoop local mode, PySpark) on Spark 4.3.0:
+# tools/run_programs.py with the inputs in tools/programs.json.
+# Programs that need a YARN or Spark standalone cluster are skipped.
+#
+# Spark 4.3.0 comes from `pip install pyspark==4.3.0` (it includes bin/spark-submit and jars/).
+name: tests
+
+on:
+  push:
+    branches: [master]     # pull requests are tested by the pull_request event
+  pull_request:
+  workflow_dispatch:
+  # weekly, so the badge shows whether the build still works (Maven Central, GitHub images)
+  schedule:
+    - cron: "30 10 * * 0"
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        java: ["17", "21"]
+    name: Java ${{ matrix.java }} / Spark 4.3.0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install Spark 4.3.0 (pip install pyspark)
+        run: |
+          pip install -r requirements.txt
+          echo "SPARK_HOME=$(python -c 'import pyspark, os; print(os.path.dirname(pyspark.__file__))')" >> "$GITHUB_ENV"
+      - name: Build with Ant
+        run: scripts/build_with_ant.sh
+      - name: Build with Gradle
+        run: ./gradlew build
+      - name: Build with Maven
+        run: scripts/build_with_maven.sh
+      - name: Run all programs (with the Maven-built jar)
+        run: python tools/run_programs.py
+      - name: Logs of failed programs
+        if: failure()
+        run: tail -n 60 build/run_logs/*.log
+      - name: Upload data-algorithms-book.jar
+        if: matrix.java == '17'
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-algorithms-book.jar
+          path: target/data-algorithms-book.jar

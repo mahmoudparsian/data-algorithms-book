@@ -109,11 +109,11 @@ public class SparkTtest {
       // STEP-5: create RDD for all biosets
       // each RDD element has: <geneID><,><biosetID><,><geneValue>
       JavaRDD<String> biosets = readBiosetFiles(ctx, biosetFileNames);
-      biosets.saveAsTextFile("/ttest/output/1");   
+      biosets.saveAsTextFile("ttest/output/1");   
 
       // STEP-6: map bioset records into JavaPairRDD(K,V) pairs      
       // where K = <GeneID>
-      //       V = <Bioeset-ID>
+      //       V = <Bioset-ID>
       // Note that for TTest, <geneValue> is not used (ignored here)
       //                                                                   
       JavaPairRDD<String, String> pairs = biosets.mapToPair((String biosetRecord) -> {
@@ -122,12 +122,12 @@ public class SparkTtest {
           String biosetID = tokens[1]; // V
           return new Tuple2<String,String>(geneID, biosetID);
       });
-      pairs.saveAsTextFile("/ttest/output/2");   
+      pairs.saveAsTextFile("ttest/output/2");   
 
       // STEP-7: group biosets by GENE-ID    
       JavaPairRDD<String, Iterable<String>> grouped = pairs.groupByKey();
       // now, for each GENE-ID we have a List<BIOSET-ID>
-      grouped.saveAsTextFile("/ttest/output/3");   
+      grouped.saveAsTextFile("ttest/output/3");   
       
       // STEP-8: perform Ttest for every GENE-ID
       // mapValues[U](f: (V) => U): JavaPairRDD[K, U]
@@ -159,7 +159,7 @@ public class SparkTtest {
           return ttest1;
       });
 
-      ttest.saveAsTextFile("/ttest/output/4");   
+      ttest.saveAsTextFile("ttest/output/4");   
       
       // done
       ctx.close();

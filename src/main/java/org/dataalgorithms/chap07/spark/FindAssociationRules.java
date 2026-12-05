@@ -42,7 +42,7 @@ public class FindAssociationRules {
        
       // STEP-3: read all transactions from HDFS and create the first RDD 
       JavaRDD<String> transactions = ctx.textFile(transactionsFileName, 1);
-      transactions.saveAsTextFile("/rules/output/1");
+      transactions.saveAsTextFile("rules/output/1");
 
       // STEP-4: generate frequent patterns
       // PairFlatMapFunction<T, K, V>     
@@ -66,7 +66,7 @@ public class FindAssociationRules {
             return result.iterator();
          }
       });    
-      patterns.saveAsTextFile("/rules/output/2");
+      patterns.saveAsTextFile("rules/output/2");
     
       // STEP-5: combine/reduce frequent patterns
       JavaPairRDD<List<String>, Integer> combined = patterns.reduceByKey(new Function2<Integer, Integer, Integer>() {
@@ -75,7 +75,7 @@ public class FindAssociationRules {
             return i1 + i2;
          }
       });    
-      combined.saveAsTextFile("/rules/output/3");
+      combined.saveAsTextFile("rules/output/3");
     
       // now, we have: patterns(K,V)
       //      K = pattern as List<String>
@@ -119,11 +119,11 @@ public class FindAssociationRules {
             return result.iterator();
         }
       });
-      subpatterns.saveAsTextFile("/rules/output/4");
+      subpatterns.saveAsTextFile("rules/output/4");
         
       // STEP-6: combine sub-patterns
       JavaPairRDD<List<String>,Iterable<Tuple2<List<String>,Integer>>> rules = subpatterns.groupByKey();       
-      rules.saveAsTextFile("/rules/output/5");
+      rules.saveAsTextFile("rules/output/5");
 
       // STEP-7: generate association rules      
       // Now, use (K=List<String>, V=Iterable<Tuple2<List<String>,Integer>>) 
@@ -171,7 +171,7 @@ public class FindAssociationRules {
           return result;
         }
       });   
-      assocRules.saveAsTextFile("/rules/output/6");
+      assocRules.saveAsTextFile("rules/output/6");
 
       // done
       ctx.close(); 

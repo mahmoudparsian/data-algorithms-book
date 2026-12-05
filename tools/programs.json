@@ -1,0 +1,1186 @@
+{
+  "programs": {
+    "org.dataalgorithms.chap01.mapreduce.SecondarySortDriver": {
+      "args": [
+        "src/main/java/org/dataalgorithms/chap01/spark/sample_input.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap01.scala.SecondarySort": {
+      "args": [
+        "2",
+        "resource/time_series.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap01.spark.RepartitionAndSortWithinPartitionsExample1": {},
+    "org.dataalgorithms.chap01.spark.SecondarySortUsingCombineByKey": {
+      "args": [
+        "resource/time_series.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap01.spark.SecondarySortUsingGroupByKey": {
+      "args": [
+        "resource/time_series.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap01.spark.SecondarySortUsingRepartitionAndSortWithinPartitions": {
+      "args": [
+        "2",
+        "src/main/java/org/dataalgorithms/chap01/spark/sample_input.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap01.sparkwithlambda.SecondarySortUsingCombineByKey": {
+      "args": [
+        "resource/time_series.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap01.sparkwithlambda.SecondarySortUsingGroupByKey": {
+      "args": [
+        "resource/time_series.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap02.mapreduce.SecondarySortDriver": {
+      "args": [
+        "data/chap02/stock_prices.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap03.mapreduce.AggregateByKeyDriver": {
+      "args": [
+        "data/chap03/urls.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap03.mapreduce.SequenceFileWriterForTopN": {
+      "args": [
+        "{out}/cats.seq",
+        "20"
+      ]
+    },
+    "org.dataalgorithms.chap03.mapreduce.TopNDriver": {
+      "args": [
+        "5",
+        "{out:org.dataalgorithms.chap03.mapreduce.SequenceFileWriterForTopN}/cats.seq",
+        "{out}/output"
+      ],
+      "needs": [
+        "org.dataalgorithms.chap03.mapreduce.SequenceFileWriterForTopN"
+      ]
+    },
+    "org.dataalgorithms.chap03.scala.TopN": {
+      "args": [
+        "src/main/scala/org/dataalgorithms/chap03/scala/sample_input"
+      ]
+    },
+    "org.dataalgorithms.chap03.scala.TopNNonUnique": {
+      "args": [
+        "data/chap03/urls.txt"
+      ]
+    },
+    "org.dataalgorithms.chap03.spark.Top10": {
+      "args": [
+        "data/chap03/cats.txt"
+      ]
+    },
+    "org.dataalgorithms.chap03.spark.Top10NonUnique": {
+      "args": [
+        "data/chap03/urls.txt",
+        "5"
+      ]
+    },
+    "org.dataalgorithms.chap03.spark.Top10UsingTakeOrdered": {
+      "args": [
+        "{root}/data/chap03/urls.txt",
+        "5"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap03.sparkwithlambda.Top10": {
+      "args": [
+        "data/chap03/cats.txt"
+      ]
+    },
+    "org.dataalgorithms.chap03.sparkwithlambda.Top10NonUnique": {
+      "args": [
+        "data/chap03/urls.txt",
+        "5"
+      ]
+    },
+    "org.dataalgorithms.chap03.sparkwithlambda.Top10UsingTakeOrdered": {
+      "args": [
+        "{root}/data/chap03/urls.txt",
+        "5"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap04.mapreduce.LeftJoinDriver": {
+      "args": [
+        "src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv",
+        "src/main/scala/org/dataalgorithms/chap04/scala/users.tsv",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap04.mapreduce.LocationCountDriver": {
+      "args": [
+        "{out:org.dataalgorithms.chap04.mapreduce.LeftJoinDriver}/output",
+        "{out}/output"
+      ],
+      "needs": [
+        "org.dataalgorithms.chap04.mapreduce.LeftJoinDriver"
+      ]
+    },
+    "org.dataalgorithms.chap04.scala.DataFrameLeftOuterJoin": {
+      "args": [
+        "src/main/scala/org/dataalgorithms/chap04/scala/users.tsv",
+        "src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap04.scala.LeftOuterJoin": {
+      "args": [
+        "src/main/scala/org/dataalgorithms/chap04/scala/users.tsv",
+        "src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap04.scala.SparkLeftOuterJoin": {
+      "args": [
+        "src/main/scala/org/dataalgorithms/chap04/scala/users.tsv",
+        "src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap04.spark.SparkLeftOuterJoin": {
+      "args": [
+        "src/main/scala/org/dataalgorithms/chap04/scala/users.tsv",
+        "src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv"
+      ]
+    },
+    "org.dataalgorithms.chap04.sparkwithlambda.SparkLeftOuterJoin": {
+      "args": [
+        "src/main/scala/org/dataalgorithms/chap04/scala/users.tsv",
+        "src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv"
+      ]
+    },
+    "org.dataalgorithms.chap05.mapreduce.RelativeFrequencyDriver": {
+      "args": [
+        "2",
+        "data/chap05/sentences.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap05.scala.RelativeFrequency": {
+      "args": [
+        "2",
+        "data/chap05/sentences.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap05.scala.SparkSQLRelativeFrequency": {
+      "args": [
+        "2",
+        "data/chap05/sentences.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap05.spark.RelativeFrequency": {
+      "args": [
+        "2",
+        "data/chap05/sentences.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap05.spark.SparkSQLRelativeFrequency": {
+      "args": [
+        "2",
+        "data/chap05/sentences.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap06.memorysort.SortInMemory_MovingAverageDriver": {
+      "args": [
+        "3",
+        "src/main/java/org/dataalgorithms/chap06/memorysort/sample.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap06.pojo.TestSimpleMovingAverage": {},
+    "org.dataalgorithms.chap06.scala.MovingAverage": {
+      "args": [
+        "3",
+        "2",
+        "src/main/java/org/dataalgorithms/chap06/memorysort/sample.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap06.scala.MovingAverageInMemory": {
+      "args": [
+        "3",
+        "src/main/java/org/dataalgorithms/chap06/memorysort/sample.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap06.secondarysort.SortByMRF_MovingAverageDriver": {
+      "args": [
+        "3",
+        "src/main/java/org/dataalgorithms/chap06/memorysort/sample.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap07.mapreduce.MBADriver": {
+      "args": [
+        "data/chap07/transactions.txt",
+        "{out}/output",
+        "2"
+      ]
+    },
+    "org.dataalgorithms.chap07.scala.FindAssociationRules": {
+      "args": [
+        "data/chap07/transactions.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap07.spark.FindAssociationRules": {
+      "args": [
+        "{root}/data/chap07/transactions.txt"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap07.spark.FindAssociationRulesWithLambda": {
+      "args": [
+        "{root}/data/chap07/transactions.txt"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap08.mapreduce.CommonFriendsDriver": {
+      "args": [
+        "data/chap08/friends_mapreduce.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap08.mapreduce.CommonFriendsDriverUsingList": {
+      "args": [
+        "data/chap08/friends_mapreduce.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap08.scala.FindCommonFriends": {
+      "args": [
+        "data/chap08/friends.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap08.spark.FindCommonFriends": {
+      "args": [
+        "data/chap08/friends.txt"
+      ]
+    },
+    "org.dataalgorithms.chap08.sparkwithlambda.FindCommonFriends": {
+      "args": [
+        "data/chap08/friends.txt"
+      ]
+    },
+    "org.dataalgorithms.chap09.scala.FriendRecommendation": {
+      "args": [
+        "data/chap09/friends.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap09.spark.SparkFriendRecommendation": {
+      "args": [
+        "data/chap09/friends.txt"
+      ]
+    },
+    "org.dataalgorithms.chap10.scala.MovieRecommendations": {
+      "args": [
+        "data/chap10/ratings.tsv",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap10.spark.MovieRecommendations": {
+      "args": [
+        "{root}/data/chap10/ratings.tsv"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap10.spark.MovieRecommendationsWithJoin": {
+      "args": [
+        "{root}/data/chap10/ratings.tsv"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap11.projection.memorysort.SortInMemoryProjectionDriver": {
+      "args": [
+        "data/chap11/transactions.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap11.projection.secondarysort.SecondarySortProjectionDriver": {
+      "args": [
+        "data/chap11/transactions.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap11.scala.Markov": {
+      "args": [
+        "data/chap11/transactions.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap11.spark.SparkMarkov": {
+      "args": [
+        "{root}/data/chap11/transactions.txt"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap11.spark.SparkMarkovWithLambda": {
+      "args": [
+        "{root}/data/chap11/transactions.txt"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap11.statemodel.MarkovStateTransitionModelDriver": {
+      "args": [
+        "data/chap11/customer_states.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap11.statemodel.ReadDataFromHDFS": {
+      "args": [
+        "{out:org.dataalgorithms.chap11.statemodel.MarkovStateTransitionModelDriver}/output"
+      ],
+      "needs": [
+        "org.dataalgorithms.chap11.statemodel.MarkovStateTransitionModelDriver"
+      ]
+    },
+    "org.dataalgorithms.chap11.statemodel.StateTransitionTableBuilder": {
+      "args": [
+        "{out:org.dataalgorithms.chap11.statemodel.MarkovStateTransitionModelDriver}/output"
+      ],
+      "needs": [
+        "org.dataalgorithms.chap11.statemodel.MarkovStateTransitionModelDriver"
+      ]
+    },
+    "org.dataalgorithms.chap12.scala.ScalaKMeans": {
+      "args": [
+        "data/chap12/points.txt",
+        "2",
+        "10"
+      ]
+    },
+    "org.dataalgorithms.chap13.scala.kNN": {
+      "args": [
+        "2",
+        "2",
+        "src/main/java/org/dataalgorithms/chap13/spark/resources/R.txt",
+        "src/main/java/org/dataalgorithms/chap13/spark/resources/S.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap13.spark.kNN": {
+      "args": [
+        "2",
+        "2",
+        "src/main/java/org/dataalgorithms/chap13/spark/resources/R.txt",
+        "src/main/java/org/dataalgorithms/chap13/spark/resources/S.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap13.spark.kNN2": {
+      "args": [
+        "2",
+        "28",
+        "src/main/java/org/dataalgorithms/chap13/spark/output2/R/part-00000",
+        "src/main/java/org/dataalgorithms/chap13/spark/output2/S/part-00000",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap13.sparkwithlambda.kNN": {
+      "args": [
+        "2",
+        "2",
+        "src/main/java/org/dataalgorithms/chap13/spark/resources/R.txt",
+        "src/main/java/org/dataalgorithms/chap13/spark/resources/S.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap14.scala.NaiveBayesClassifier": {
+      "args": [
+        "data/chap14/tennis_query.txt",
+        "{out:org.dataalgorithms.chap14.scala.NaiveBayesClassifierBuilder}/output/naivebayes/pt",
+        "{out:org.dataalgorithms.chap14.scala.NaiveBayesClassifierBuilder}/output/naivebayes/classes",
+        "{out}/output"
+      ],
+      "needs": [
+        "org.dataalgorithms.chap14.scala.NaiveBayesClassifierBuilder"
+      ]
+    },
+    "org.dataalgorithms.chap14.scala.NaiveBayesClassifierBuilder": {
+      "args": [
+        "data/chap14/tennis_training.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap14.spark.NaiveBayesClassifier": {
+      "args": [
+        "{root}/data/chap14/tennis_query.txt",
+        "naivebayes/pt"
+      ],
+      "workdir": "org.dataalgorithms.chap14.spark.NaiveBayesClassifierBuilder",
+      "needs": [
+        "org.dataalgorithms.chap14.spark.NaiveBayesClassifierBuilder"
+      ]
+    },
+    "org.dataalgorithms.chap14.spark.NaiveBayesClassifierBuilder": {
+      "args": [
+        "{root}/data/chap14/tennis_training.txt"
+      ],
+      "workdir": true,
+      "env": {
+        "SPARK_SUBMIT_OPTIONS": "--conf spark.serializer=org.apache.spark.serializer.KryoSerializer"
+      }
+    },
+    "org.dataalgorithms.chap14.sparkwithlambda.NaiveBayesClassifier": {
+      "args": [
+        "{root}/data/chap14/tennis_query.txt",
+        "naivebayes/pt"
+      ],
+      "workdir": "org.dataalgorithms.chap14.sparkwithlambda.NaiveBayesClassifierBuilder",
+      "needs": [
+        "org.dataalgorithms.chap14.sparkwithlambda.NaiveBayesClassifierBuilder"
+      ]
+    },
+    "org.dataalgorithms.chap14.sparkwithlambda.NaiveBayesClassifierBuilder": {
+      "args": [
+        "{root}/data/chap14/tennis_training.txt"
+      ],
+      "workdir": true,
+      "env": {
+        "SPARK_SUBMIT_OPTIONS": "--conf spark.serializer=org.apache.spark.serializer.KryoSerializer"
+      }
+    },
+    "org.dataalgorithms.chap16.mapreduce.TriangleCounterDriver": {
+      "args": [
+        "{root}/data/chap16/edges.txt",
+        "output"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap16.scala.CountTriangles": {
+      "args": [
+        "data/chap16/edges.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap16.spark.CountTriangles": {
+      "args": [
+        "data/chap16/edges.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap16.spark.CountTrianglesWithLambda": {
+      "args": [
+        "data/chap16/edges.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap17.mapreduce.KmerCountDriver": {
+      "args": [
+        "data/SP1.fq",
+        "{out}/output",
+        "4"
+      ]
+    },
+    "org.dataalgorithms.chap17.mapreduce.KmerUtil": {
+      "args": [
+        "ACGTACGTTAGC",
+        "3"
+      ]
+    },
+    "org.dataalgorithms.chap17.scala.Kmer": {
+      "args": [
+        "data/SP1.fq",
+        "4",
+        "5"
+      ]
+    },
+    "org.dataalgorithms.chap17.spark.Kmer": {
+      "args": [
+        "{root}/data/SP1.fq",
+        "4",
+        "5"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap17.sparkwithlambda.Kmer": {
+      "args": [
+        "{root}/data/SP1.fq",
+        "4",
+        "5"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap22.scala.Ttest": {
+      "args": [
+        "data/chap22/timetable.txt",
+        "data/chap22/biosets[12].txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap22.spark.SparkTtest": {
+      "args": [
+        "{root}/data/chap22/timetable.txt",
+        "data/chap22/biosets_files.txt",
+        "local[*]"
+      ],
+      "workdir": true,
+      "files": {
+        "data/chap22/biosets1.txt": "data/chap22/biosets1.txt",
+        "data/chap22/biosets2.txt": "data/chap22/biosets2.txt",
+        "data/chap22/biosets_files.txt": "data/chap22/biosets_files.txt"
+      }
+    },
+    "org.dataalgorithms.chap22.sparkwithlambda.SparkTtest": {
+      "args": [
+        "{root}/data/chap22/timetable.txt",
+        "data/chap22/biosets_files.txt",
+        "local[*]"
+      ],
+      "workdir": true,
+      "files": {
+        "data/chap22/biosets1.txt": "data/chap22/biosets1.txt",
+        "data/chap22/biosets2.txt": "data/chap22/biosets2.txt",
+        "data/chap22/biosets_files.txt": "data/chap22/biosets_files.txt"
+      }
+    },
+    "org.dataalgorithms.chap23.correlation.TestPearson": {},
+    "org.dataalgorithms.chap23.correlation.TestSpearman": {},
+    "org.dataalgorithms.chap23.scala.AllVersusAllCorrelation": {
+      "args": [
+        "r2",
+        "data/chap23/biomarkers.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap23.spark.AllVersusAllCorrelation": {
+      "args": [
+        "r2",
+        "data/chap23/biomarkers_files.txt"
+      ],
+      "workdir": true,
+      "files": {
+        "data/chap23/biomarkers.txt": "data/chap23/biomarkers.txt",
+        "data/chap23/biomarkers_files.txt": "data/chap23/biomarkers_files.txt"
+      }
+    },
+    "org.dataalgorithms.chap23.sparkwithlambda.AllVersusAllCorrelation": {
+      "args": [
+        "r2",
+        "data/chap23/biomarkers_files.txt"
+      ],
+      "workdir": true,
+      "files": {
+        "data/chap23/biomarkers.txt": "data/chap23/biomarkers.txt",
+        "data/chap23/biomarkers_files.txt": "data/chap23/biomarkers_files.txt"
+      }
+    },
+    "org.dataalgorithms.chap24.mapreduce.FastaCountBaseDriver": {
+      "args": [
+        "data/sample.fasta",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap24.mapreduce.FastqCountBaseDriver": {
+      "args": [
+        "data/SP1.fq",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap24.scala.DNABaseCountFASTAWithCombineByKey": {
+      "args": [
+        "data/sample.fasta",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap24.scala.DNABaseCountFASTAWithMapPartitions": {
+      "args": [
+        "data/sample.fasta",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap24.scala.DNABaseCountFASTQWithCombineByKey": {
+      "args": [
+        "data/SP1.fq",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap24.scala.DNABaseCountFASTQWithMapPartitions": {
+      "args": [
+        "data/SP1.fq",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap24.spark.DNABaseCountFASTA": {
+      "args": [
+        "data/sample.fasta"
+      ]
+    },
+    "org.dataalgorithms.chap24.spark.DNABaseCountFASTQCustomFormat": {
+      "args": [
+        "data/SP1.fq"
+      ]
+    },
+    "org.dataalgorithms.chap24.spark.DNABaseCountFASTQTextFormat": {
+      "args": [
+        "data/SP1.fq"
+      ]
+    },
+    "org.dataalgorithms.chap26.scala.GeneAggregationByAverage": {
+      "args": [
+        "data/chap26/bioset[12].txt",
+        "r1",
+        "up",
+        "0.5",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap26.scala.GeneAggregationByIndividual": {
+      "args": [
+        "data/chap26/bioset[12].txt",
+        "r1",
+        "up",
+        "0.5",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap26.spark.SparkGeneAggregationByAverage": {
+      "args": [
+        "r1",
+        "up",
+        "0.5",
+        "data/chap26/biosets_files.txt"
+      ]
+    },
+    "org.dataalgorithms.chap26.spark.SparkGeneAggregationByIndividual": {
+      "args": [
+        "r1",
+        "up",
+        "0.5",
+        "data/chap26/biosets_files.txt"
+      ]
+    },
+    "org.dataalgorithms.chap28.mapreduce.MeanDriver": {
+      "args": [
+        "{out:org.dataalgorithms.util.SequenceFileWriterDemo}/numbers.seq",
+        "{out}/output"
+      ],
+      "needs": [
+        "org.dataalgorithms.util.SequenceFileWriterDemo"
+      ]
+    },
+    "org.dataalgorithms.chap28.scala.MeanMonoidizedUsingCombineByKey": {
+      "args": [
+        "data/chap28/numbers.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap28.scala.MeanMonoidizedUsingReduceByKey": {
+      "args": [
+        "data/chap28/numbers.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap28.spark.SparkMeanMonoidized": {
+      "args": [
+        "{root}/data/chap28/numbers.txt"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap28.sparkwithlambda.SparkMeanMonoidized": {
+      "args": [
+        "{root}/data/chap28/numbers.txt"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chap29.combinesmallfilesbybuckets.WordCountDriverWithConsolidator": {
+      "args": [
+        "data/chap29/small_files",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap29.combinesmallfilesbybuckets.WordCountDriverWithoutConsolidator": {
+      "args": [
+        "data/chap29/small_files",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chap29.combinesmallfilesbyhadoop.CombineSmallFilesDriver": {
+      "args": [
+        "data/chap29/small_files",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB01.wordcount.mapreduce.WordCountDriver": {
+      "args": [
+        "2",
+        "data/chapB01/words.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB01.wordcount.spark.SparkWordCount": {
+      "args": [
+        "2",
+        "data/chapB01/words.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB01.wordcount.sparkwithlambda.SparkWordCount": {
+      "args": [
+        "2",
+        "data/chapB01/words.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB02.sortedwordcount.spark.SortedWordCount": {
+      "args": [
+        "2",
+        "data/chapB01/words.txt",
+        "{out}/output",
+        "descending"
+      ]
+    },
+    "org.dataalgorithms.chapB02.sortedwordcount.spark.SortedWordCountWithLambda": {
+      "args": [
+        "2",
+        "data/chapB01/words.txt",
+        "{out}/output",
+        "ascending"
+      ]
+    },
+    "org.dataalgorithms.chapB03.perkeyaverage.spark.PerKeyAverage": {
+      "args": [
+        "data/chapB03/key_values.txt"
+      ]
+    },
+    "org.dataalgorithms.chapB03.perkeyaverage.sparkwithlambda.PerKeyAverage": {
+      "args": [
+        "data/chapB03/key_values.txt"
+      ]
+    },
+    "org.dataalgorithms.chapB04.rankproduct.spark.SparkRankProductUsingCombineByKey": {
+      "args": [
+        "output",
+        "3",
+        "{root}/data/rp1.txt",
+        "{root}/data/rp2.txt",
+        "{root}/data/rp3.txt"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chapB04.rankproduct.spark.SparkRankProductUsingGroupByKey": {
+      "args": [
+        "output",
+        "3",
+        "{root}/data/rp1.txt",
+        "{root}/data/rp2.txt",
+        "{root}/data/rp3.txt"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chapB04.rankproduct.sparkwithlambda.SparkRankProductUsingCombineByKey": {
+      "args": [
+        "output",
+        "3",
+        "{root}/data/rp1.txt",
+        "{root}/data/rp2.txt",
+        "{root}/data/rp3.txt"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chapB04.rankproduct.sparkwithlambda.SparkRankProductUsingGroupByKey": {
+      "args": [
+        "output",
+        "3",
+        "{root}/data/rp1.txt",
+        "{root}/data/rp2.txt",
+        "{root}/data/rp3.txt"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chapB05.anagram.mapreduce.AnagramDriver": {
+      "args": [
+        "3",
+        "data/sample_anagram.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB05.anagram.spark.AnagramCountUsingCombineByKey": {
+      "args": [
+        "3",
+        "data/sample_anagram.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB05.anagram.spark.AnagramCountUsingGroupByKey": {
+      "args": [
+        "3",
+        "data/sample_anagram.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB05.anagram.spark.AnagramFinder": {
+      "args": [
+        "3",
+        "data/sample_anagram.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB05.anagram.sparkwithlambda.AnagramCountUsingCombineByKey": {
+      "args": [
+        "3",
+        "data/sample_anagram.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB05.anagram.sparkwithlambda.AnagramCountUsingGroupByKey": {
+      "args": [
+        "3",
+        "data/sample_anagram.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB05.anagram.sparkwithlambda.AnagramFinder": {
+      "args": [
+        "3",
+        "data/sample_anagram.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB06.outlierdetection.spark.OutlierDetection": {
+      "args": [
+        "10",
+        "src/main/java/org/dataalgorithms/chapB06/outlierdetection/spark/sample-input-breast-cancer-wisconsin.data.txt"
+      ]
+    },
+    "org.dataalgorithms.chapB06.outlierdetection.spark.OutlierDetectionWithLambda": {
+      "args": [
+        "10",
+        "src/main/java/org/dataalgorithms/chapB06/outlierdetection/spark/sample-input-breast-cancer-wisconsin.data.txt"
+      ]
+    },
+    "org.dataalgorithms.chapB07.sql.SparkSQLExample": {
+      "args": [
+        "{root}/data/chapB07/people.txt"
+      ],
+      "workdir": true,
+      "files": {
+        "examples/src/main/resources/people.json": "data/chapB07/people.json"
+      }
+    },
+    "org.dataalgorithms.chapB07.sql.SparkSQLExampleWithLambda": {
+      "args": [
+        "{root}/data/chapB07/people.txt"
+      ],
+      "workdir": true,
+      "files": {
+        "examples/src/main/resources/people.json": "data/chapB07/people.json"
+      }
+    },
+    "org.dataalgorithms.chapB08.logquery.spark.SparkLogQuery": {},
+    "org.dataalgorithms.chapB08.logquery.spark.SparkLogQueryWithLambda": {},
+    "org.dataalgorithms.chapB09.charcount.mapreduce.basic.CharCountDriver": {
+      "args": [
+        "data/chapB01/words.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB09.charcount.mapreduce.inmapper.CharCountInMapperCombinerDriver": {
+      "args": [
+        "data/chapB01/words.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB09.charcount.mapreduce.localaggregation.CharCountLocalAggregationDriver": {
+      "args": [
+        "data/chapB01/words.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB09.charcount.spark.basic.CharCount": {
+      "args": [
+        "data/chapB01/words.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB09.charcount.spark.inmapper.CharCountInMapperCombiner": {
+      "args": [
+        "data/chapB01/words.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB09.charcount.spark.localaggregation.CharCountLocalAggregation": {
+      "args": [
+        "data/chapB01/words.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB10.friendrecommendation.mapreduce.FriendRecommendationDriver": {
+      "args": [
+        "3",
+        "{root}/data/friends.txt",
+        "output"
+      ],
+      "workdir": true
+    },
+    "org.dataalgorithms.chapB10.friendrecommendation.spark.SparkFriendRecommendation": {
+      "args": [
+        "3",
+        "data/friends.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB10.friendrecommendation.spark.SubmitSparkJobToYARNFromJavaCode": {
+      "requires": "a YARN cluster"
+    },
+    "org.dataalgorithms.chapB11.cartesian.spark.TestCartesian": {
+      "workdir": true
+    },
+    "org.dataalgorithms.chapB12.docwordcount.mapreduce.WordCountDriver": {
+      "args": [
+        "2",
+        "data/chapB01/words.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB12.docwordcount.spark.DocumentWordCount": {
+      "args": [
+        "2",
+        "data/chapB12/documents.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB12.docwordcount.sparkwithlambda.DocumentWordCount": {
+      "args": [
+        "2",
+        "data/chapB12/documents.txt",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB13.client.SubmitSparkJobToClusterFromJavaCode": {
+      "requires": "a Spark standalone cluster"
+    },
+    "org.dataalgorithms.chapB13.client.SubmitSparkJobToYARNFromJavaCode": {
+      "requires": "a YARN cluster"
+    },
+    "org.dataalgorithms.chapB13.client.SubmitSparkPiToClusterFromJavaCode": {
+      "requires": "a Spark standalone cluster"
+    },
+    "org.dataalgorithms.chapB13.client.SubmitSparkPiToYARNFromJavaCode": {
+      "requires": "a YARN cluster"
+    },
+    "org.dataalgorithms.chapB14.minmax.mapreduce.MinMaxDriver": {
+      "args": [
+        "data/nums1",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB14.minmax.spark.MinMax": {
+      "args": [
+        "data/nums1",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.chapB14.minmax.spark.MinMaxWithLambda": {
+      "args": [
+        "data/nums1",
+        "{out}/output"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.kmeans.Featurization": {
+      "args": [
+        "data/machinelearning/wikistats.txt",
+        "{out}/featurized"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.kmeans.OptimizedWikipediaKMeans": {
+      "args": [
+        "data/machinelearning/wikistats_features.tsv",
+        "3",
+        "0.01",
+        "{out}/log_",
+        "{out}/errors_",
+        "{out}/output_"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.kmeans.WikipediaKMeans": {
+      "args": [
+        "{out:org.dataalgorithms.machinelearning.kmeans.Featurization}/featurized"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.kmeans.Featurization"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.linear.OLS.OrdinaryLeastSquaresRegressionDriver": {
+      "args": [
+        "1436",
+        "src/main/java/org/dataalgorithms/machinelearning/linear/resources/ToyotaCorolla_Transformed_without_head.csv",
+        "src/main/java/org/dataalgorithms/machinelearning/linear/resources/query.txt"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.linear.SGD.CarPricePrediction": {
+      "args": [
+        "src/main/java/org/dataalgorithms/machinelearning/linear/resources/query.txt",
+        "{out:org.dataalgorithms.machinelearning.linear.SGD.CarPricePredictionBuildModel}/model"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.linear.SGD.CarPricePredictionBuildModel"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.linear.SGD.CarPricePredictionBuildModel": {
+      "args": [
+        "src/main/java/org/dataalgorithms/machinelearning/linear/resources/ToyotaCorolla_Transformed_without_head.csv",
+        "{out}/model"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.linear.SGD.ModelEvaluation": {
+      "args": [
+        "src/main/java/org/dataalgorithms/machinelearning/linear/resources/ToyotaCorolla_Transformed_without_head.csv",
+        "{out:org.dataalgorithms.machinelearning.linear.SGD.CarPricePredictionBuildModel}/model"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.linear.SGD.CarPricePredictionBuildModel"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.logistic.alcohol.StudentAlcoholDetection": {
+      "args": [
+        "data/student_alcohol_training_data.txt",
+        "{out:org.dataalgorithms.machinelearning.logistic.alcohol.StudentAlcoholDetectionBuildModel}/model"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.logistic.alcohol.StudentAlcoholDetectionBuildModel"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.logistic.alcohol.StudentAlcoholDetectionBuildModel": {
+      "args": [
+        "data/student_alcohol_training_data.txt",
+        "{out}/model"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.logistic.cancer.BreastCancerDetection": {
+      "args": [
+        "src/main/java/org/dataalgorithms/machinelearning/logistic/cancer/resources/query-data.txt",
+        "{out:org.dataalgorithms.machinelearning.logistic.cancer.BreastCancerDetectionBuildModel}/model"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.logistic.cancer.BreastCancerDetectionBuildModel"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.logistic.cancer.BreastCancerDetectionBuildModel": {
+      "args": [
+        "src/main/java/org/dataalgorithms/machinelearning/logistic/cancer/resources/breast-cancer-wisconsin-wdbc-data.txt",
+        "{out}/model"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.logistic.spam.EmailSpamDetection": {
+      "args": [
+        "src/main/java/org/dataalgorithms/machinelearning/logistic/spam/resources/query.txt",
+        "{out:org.dataalgorithms.machinelearning.logistic.spam.EmailSpamDetectionBuildModel}/model"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.logistic.spam.EmailSpamDetectionBuildModel"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.logistic.spam.EmailSpamDetectionBuildModel": {
+      "args": [
+        "src/main/java/org/dataalgorithms/machinelearning/logistic/spam/resources/emails_spam.txt",
+        "src/main/java/org/dataalgorithms/machinelearning/logistic/spam/resources/emails_nospam.txt",
+        "{out}/model"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.naivebayes.diabetes.BuildDiabetesModel": {
+      "args": [
+        "src/main/java/org/dataalgorithms/machinelearning/naivebayes/diabetes/resources/pima-indians-diabetes.data",
+        "{out}/model"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.naivebayes.diabetes.PredictDiabetes": {
+      "args": [
+        "src/main/java/org/dataalgorithms/machinelearning/naivebayes/diabetes/resources/query.txt",
+        "{out:org.dataalgorithms.machinelearning.naivebayes.diabetes.BuildDiabetesModel}/model"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.naivebayes.diabetes.BuildDiabetesModel"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.naivebayes.diabetes.TestAccuracyOfModel": {
+      "args": [
+        "src/main/java/org/dataalgorithms/machinelearning/naivebayes/diabetes/resources/pima-indians-diabetes.data",
+        "{out:org.dataalgorithms.machinelearning.naivebayes.diabetes.BuildDiabetesModel}/model"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.naivebayes.diabetes.BuildDiabetesModel"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.naivebayes.tennis.BuildTennisModel": {
+      "args": [
+        "data/machinelearning/tennis_training.txt",
+        "{out}/model"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.naivebayes.tennis.PredictTennisPlay": {
+      "args": [
+        "{out:org.dataalgorithms.machinelearning.naivebayes.tennis.BuildTennisModel}/model",
+        "data/machinelearning/tennis_query.txt"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.naivebayes.tennis.BuildTennisModel"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.naivebayes.tennis.PredictTennisPlayWithLambda": {
+      "args": [
+        "{out:org.dataalgorithms.machinelearning.naivebayes.tennis.BuildTennisModel}/model",
+        "data/machinelearning/tennis_query.txt"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.naivebayes.tennis.BuildTennisModel"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.naivebayes.tennis.TestAccuracyOfModel": {
+      "args": [
+        "{out:org.dataalgorithms.machinelearning.naivebayes.tennis.BuildTennisModel}/model",
+        "data/machinelearning/tennis_training.txt"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.naivebayes.tennis.BuildTennisModel"
+      ]
+    },
+    "org.dataalgorithms.machinelearning.naivebayes.tennis.TestAccuracyOfModelWithLambda": {
+      "args": [
+        "{out:org.dataalgorithms.machinelearning.naivebayes.tennis.BuildTennisModel}/model",
+        "data/machinelearning/tennis_training.txt"
+      ],
+      "needs": [
+        "org.dataalgorithms.machinelearning.naivebayes.tennis.BuildTennisModel"
+      ]
+    },
+    "org.dataalgorithms.util.Combination": {},
+    "org.dataalgorithms.util.Pair": {},
+    "org.dataalgorithms.util.SequenceFileWriterDemo": {
+      "args": [
+        "{out}/numbers.seq"
+      ]
+    },
+    "src/python/chap01/SparkSecondarySort.py": {
+      "args": [
+        "local[*]",
+        "resource/time_series.txt"
+      ]
+    }
+  }
+}

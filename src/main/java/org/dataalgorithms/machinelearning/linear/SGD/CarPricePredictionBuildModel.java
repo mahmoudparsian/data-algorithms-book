@@ -4,8 +4,6 @@ import org.apache.log4j.Logger;
 
 import org.apache.spark.api.java.JavaRDD;
 import org.apache.spark.api.java.JavaSparkContext;
-import org.apache.spark.mllib.classification.LogisticRegressionModel;
-import org.apache.spark.mllib.classification.LogisticRegressionWithSGD;
 import org.apache.spark.mllib.regression.LabeledPoint;
 import org.apache.spark.mllib.regression.LinearRegressionModel;
 import org.apache.spark.mllib.regression.LinearRegressionWithSGD;
@@ -67,16 +65,17 @@ public final class CarPricePredictionBuildModel {
         //final LinearRegressionModel model =
         //      LinearRegressionWithSGD.train(JavaRDD.toRDD(trainingData), numberOfIterations, stepSize);
 
-        // NOTE: the following params needs to be adjsted
-        LogisticRegressionWithSGD learner = new LogisticRegressionWithSGD(
-           stepSize, // double stepSize, 
-           1,    // int regParam, 
-           0.1d, //double miniBatchFraction, 
-           1.0d  //double arg3
+        // Spark 3+: the static LinearRegressionWithSGD.train() methods were removed; use the
+        // constructor with the same defaults (regParam = 0.0, miniBatchFraction = 1.0)
+        LinearRegressionWithSGD learner = new LinearRegressionWithSGD(
+           stepSize,           // double stepSize
+           numberOfIterations, // int numIterations
+           0.0d,               // double regParam
+           1.0d                // double miniBatchFraction
         );
 
         // Run the actual learning algorithm on the training data.
-        LogisticRegressionModel model = learner.run(trainingData.rdd());
+        LinearRegressionModel model = learner.run(trainingData.rdd());
 
         
         //

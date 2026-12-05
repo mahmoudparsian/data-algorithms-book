@@ -6,328 +6,170 @@
 <!--                Data Algorithms book                  -->
 <!--                                                      -->
 <!--  @author Mahmoud Parsian (mahmoud.parsian@yahoo.com) -->
+<!--                                                      -->
+<!--  Spark 4.3.0, Scala 2.13, Java 17+                   -->
+<!--  build:  mvn package                                 -->
+<!--  output: target/data-algorithms-book.jar             -->
 <!--  =================================================== -->
-
 
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    
-    <name>data-algorithms-book</name>   
+
+    <name>data-algorithms-book</name>
     <modelVersion>4.0.0</modelVersion>
     <groupId>org.dataalgorithms</groupId>
-    <artifactId>data-algorithms</artifactId>
-    <version>1.0.0</version>
-    
+    <artifactId>data-algorithms-book</artifactId>
+    <version>2.0.0</version>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+        <spark.version>4.3.0</spark.version>
+        <scala.binary.version>2.13</scala.binary.version>
+        <scala.version>2.13.18</scala.version>
     </properties>
-    
-<repositories>
-  <!-- list of other repositories -->
-  
-  <!--
-  <repository>
-    <id>SparkPackagesRepo</id>
-    <url>http://dl.bintray.com/spark-packages/maven</url>
-  </repository>
-  -->
-  
-   <repository>
-            <id>bintray</id>
-            <name>Bintray</name>
-            <url>https://repos.spark-packages.org</url>
-    </repository>
-  <!--
-    <repository>
-        <id>mavencentral</id>
-        <name>Maven Central</name>
-        <url>https://repo1.maven.org/maven2/</url>
-        <layout>default</layout>
-    </repository>
-    -->
-</repositories>        
-  
+
     <dependencies>
-        
-          
-<!-- https://mvnrepository.com/artifact/com.databricks/spark-csv_2.11 -->
-<!-- 
-<dependency>
-    <groupId>com.databricks</groupId>
-    <artifactId>spark-csv_2.11</artifactId>
-    <version>1.5.0</version>
-</dependency>
--->   
-
-<!-- https://mvnrepository.com/artifact/com.github.scopt/scopt_2.10 -->
-<dependency>
-    <groupId>com.github.scopt</groupId>
-    <artifactId>scopt_2.10</artifactId>
-    <version>3.2.0</version>
-</dependency>
-   
-         
-<!-- https://mvnrepository.com/artifact/net.sf.jung/jung-graph-impl -->
-<dependency>
-    <groupId>net.sf.jung</groupId>
-    <artifactId>jung-graph-impl</artifactId>
-    <version>2.1.1</version>
-</dependency>
-
-<!-- https://mvnrepository.com/artifact/net.sf.jung/jung-api -->
-<dependency>
-    <groupId>net.sf.jung</groupId>
-    <artifactId>jung-api</artifactId>
-    <version>2.1.1</version>
-</dependency>
-
-<!-- https://mvnrepository.com/artifact/net.sf.jung/jung-algorithms -->
-<dependency>
-    <groupId>net.sf.jung</groupId>
-    <artifactId>jung-algorithms</artifactId>
-    <version>2.1.1</version>
-</dependency>
-    
-        
+        <!--
+          Spark 4.3.0 (and the Hadoop 3.5.0 client it ships with) are "provided":
+          spark-submit puts them on the classpath. The MapReduce programs run
+          in Hadoop local mode with: java -cp target/data-algorithms-book.jar:$SPARK_HOME/jars/*
+        -->
         <dependency>
             <groupId>org.scala-lang</groupId>
             <artifactId>scala-library</artifactId>
-            <!-- <version>2.11.8</version> -->
-            <version>2.12.15</version>
+            <version>${scala.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.spark</groupId>
+            <artifactId>spark-core_${scala.binary.version}</artifactId>
+            <version>${spark.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.spark</groupId>
+            <artifactId>spark-sql_${scala.binary.version}</artifactId>
+            <version>${spark.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.spark</groupId>
+            <artifactId>spark-mllib_${scala.binary.version}</artifactId>
+            <version>${spark.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.spark</groupId>
+            <artifactId>spark-yarn_${scala.binary.version}</artifactId>
+            <version>${spark.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- in $SPARK_HOME/jars, but not a Maven dependency of Spark -->
+        <dependency>
+            <groupId>commons-lang</groupId>
+            <artifactId>commons-lang</artifactId>
+            <version>2.6</version>
+            <scope>provided</scope>
         </dependency>
 
-        <dependency>
-            <groupId>log4j</groupId>
-            <artifactId>log4j</artifactId>
-            <version>1.2.17</version>
-        </dependency>
-
-        <dependency>
-            <groupId>commons-cli</groupId>
-            <artifactId>commons-cli</artifactId>
-            <version>1.3</version>
-        </dependency>
-
-        <dependency>
-            <groupId>commons-collections</groupId>
-            <artifactId>commons-collections</artifactId>
-            <version>3.2.2</version>
-        </dependency>
- 
-        <dependency>
-            <groupId>commons-configuration</groupId>
-            <artifactId>commons-configuration</artifactId>
-            <version>1.10</version>
-        </dependency>
-
-        <dependency>
-            <groupId>commons-daemon</groupId>
-            <artifactId>commons-daemon</artifactId>
-            <version>1.0.15</version>
-        </dependency>
-        
-        <dependency>
-            <groupId>commons-io</groupId>
-            <artifactId>commons-io</artifactId>
-            <version>2.10.0</version>
-        </dependency>
-
+        <!-- not in Spark: add these jars to spark-submit with the jars option (see README) -->
         <dependency>
             <groupId>org.apache.commons</groupId>
-            <artifactId>commons-lang3</artifactId>
-            <version>3.4</version>
+            <artifactId>commons-math</artifactId>
+            <version>2.2</version>
         </dependency>
-
-         <dependency>
-            <groupId>commons-httpclient</groupId>
-            <artifactId>commons-httpclient</artifactId>
-            <version>3.1</version>
-        </dependency>
-
         <dependency>
-            <groupId>org.hamcrest</groupId>
-            <artifactId>hamcrest-all</artifactId>
-            <version>1.3</version>
+            <!-- edu.umd.cloud9.io.pair.PairOfStrings etc. (chapters 5, 7, 8) -->
+            <groupId>edu.umd</groupId>
+            <artifactId>cloud9</artifactId>
+            <version>1.3.2</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
             <version>4.13.2</version>
+            <scope>test</scope>
         </dependency>
-
         <dependency>
-            <groupId>commons-lang</groupId>
-            <artifactId>commons-lang</artifactId>
-            <version>2.6</version>
+            <groupId>org.hamcrest</groupId>
+            <artifactId>hamcrest-all</artifactId>
+            <version>1.3</version>
+            <scope>test</scope>
         </dependency>
-
-<!-- https://mvnrepository.com/artifact/org.apache.spark/spark-core -->
-<dependency>
-    <groupId>org.apache.spark</groupId>
-    <artifactId>spark-core_2.12</artifactId>
-    <version>3.2.0</version>
-</dependency>
-
-<!-- https://mvnrepository.com/artifact/org.apache.spark/spark-mllib -->
-<dependency>
-    <groupId>org.apache.spark</groupId>
-    <artifactId>spark-mllib_2.12</artifactId>
-    <version>3.2.0</version>
-    <scope>provided</scope>
-</dependency>
-
-<!-- https://mvnrepository.com/artifact/org.apache.spark/spark-sql -->
-<dependency>
-    <groupId>org.apache.spark</groupId>
-    <artifactId>spark-sql_2.12</artifactId>
-    <version>3.2.0</version>
-    <scope>provided</scope>
-</dependency>
-
-<!-- https://mvnrepository.com/artifact/org.apache.spark/spark-yarn -->
-<dependency>
-    <groupId>org.apache.spark</groupId>
-    <artifactId>spark-yarn_2.12</artifactId>
-    <version>3.2.0</version>
-    <scope>provided</scope>
-</dependency>
-
-
-        <dependency>
-            <groupId>org.anarres.lzo</groupId>
-            <artifactId>lzo-hadoop</artifactId>
-            <version>1.0.0</version>
-        </dependency>        
-
-        <dependency>
-            <groupId>edu.umd</groupId>
-            <artifactId>cloud9</artifactId>
-            <version>1.3.2</version>
-        </dependency>
-
-        <dependency>
-            <groupId>info.bliki.wiki</groupId>
-            <artifactId>bliki-core</artifactId>
-            <version>3.0.19</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.apache.hadoop</groupId>
-            <artifactId>hadoop-common</artifactId>
-            <version>2.10.1</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.apache.hadoop</groupId>
-            <artifactId>hadoop-core</artifactId>
-            <version>1.2.1</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.apache.hadoop</groupId>
-            <artifactId>hadoop-client</artifactId>
-            <version>2.10.1</version>
-        </dependency>
-        
-      <!-- https://mvnrepository.com/artifact/org.scala-tools.archetypes/scala-archetype-simple -->
-      <dependency>
-          <groupId>org.scala-tools.archetypes</groupId>
-          <artifactId>scala-archetype-simple</artifactId>
-          <version>1.3</version>
-      </dependency>
-      
-
-        <!-- https://mvnrepository.com/artifact/graphframes/graphframes -->
-        <dependency>
-           <groupId>graphframes</groupId>
-           <artifactId>graphframes</artifactId>
-            <version>0.8.1-spark3.0-s_2.12</version> 
-             <!--   <version>0.6.0-spark2.3-s_2.11</version> -->
-        </dependency>
-            
-
-        <dependency>
-            <groupId>com.typesafe.scala-logging</groupId>
-            <artifactId>scala-logging-slf4j_2.11</artifactId>
-            <version>2.1.2</version>
-        </dependency>  
-
-        <!-- 
-        <dependency>
-            <groupId>com.typesafe.scala-logging</groupId>
-            <artifactId>scala-logging_2.11</artifactId>
-            <version>3.1.0</version>
-         </dependency>
-         -->
-         
-         <dependency>
-             <groupId>com.typesafe.scala-logging</groupId>
-             <artifactId>scala-logging-api_2.11.0-RC3</artifactId>
-             <version>2.0.1</version>
-         </dependency>
-
-
     </dependencies>
-    
 
-   <build>
-      <pluginManagement>
-         <plugins>
+    <build>
+        <finalName>data-algorithms-book</finalName>
+        <plugins>
+            <!-- compiles src/main/scala and src/main/java together (joint compilation) -->
             <plugin>
-               <groupId>net.alchim31.maven</groupId>
-               <artifactId>scala-maven-plugin</artifactId>
-               <version>3.2.1</version>
+                <groupId>net.alchim31.maven</groupId>
+                <artifactId>scala-maven-plugin</artifactId>
+                <version>4.9.5</version>
+                <configuration>
+                    <scalaVersion>${scala.version}</scalaVersion>
+                    <args>
+                        <arg>-release</arg>
+                        <arg>17</arg>
+                        <arg>-language:postfixOps</arg>
+                    </args>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>scala-compile-first</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                            <goal>compile</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>scala-test-compile</id>
+                        <phase>process-test-resources</phase>
+                        <goals>
+                            <goal>testCompile</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
-               <groupId>org.apache.maven.plugins</groupId>
-               <artifactId>maven-compiler-plugin</artifactId>
-               <version>2.0.2</version>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
             </plugin>
-         </plugins>
-      </pluginManagement>
-      <plugins>
-         <plugin>
-            <groupId>net.alchim31.maven</groupId>
-            <artifactId>scala-maven-plugin</artifactId>
-            <executions>
-               <execution>
-                  <id>scala-compile-first</id>
-                  <phase>process-resources</phase>
-                  <goals>
-                     <goal>add-source</goal>
-                     <goal>compile</goal>
-                  </goals>
-               </execution>
-               <execution>
-                  <id>scala-test-compile</id>
-                  <phase>process-test-resources</phase>
-                  <goals>
-                     <goal>testCompile</goal>
-                  </goals>
-               </execution>
-            </executions>
-         </plugin>
-         <plugin>
-            <groupId>org.apache.maven.plugins</groupId>
-            <artifactId>maven-compiler-plugin</artifactId>
-            <version>3.3</version>
-            <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-            </configuration>            
-            <executions>
-               <execution>
-                  <phase>compile</phase>
-                  <goals>
-                     <goal>compile</goal>
-                  </goals>
-               </execution>
-            </executions>
-         </plugin>
-         
-               
-      </plugins>
-   </build>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.3</version>
+            </plugin>
+            <!-- copy the jars that are not in Spark (cloud9, commons-math) to target/lib for scripts/run_*.sh -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.8.1</version>
+                <executions>
+                    <execution>
+                        <id>copy-runtime-jars</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <includeScope>runtime</includeScope>
+                            <outputDirectory>${project.build.directory}/lib</outputDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
 </project>

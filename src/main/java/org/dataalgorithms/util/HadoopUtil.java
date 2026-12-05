@@ -51,10 +51,17 @@ public class HadoopUtil {
          return;
       }
       FileSystem fs = FileSystem.get(conf);
+      if ("file".equals(fs.getUri().getScheme()) || !fs.exists(new Path(hdfsJarDirectory))) {
+         // Hadoop's local mode (the jars are on the classpath; on Linux "/lib/" is the
+         // system library directory), or no such directory: nothing to add
+         return;
+      }
       List<FileStatus> jars = getDirectoryListing(hdfsJarDirectory, fs);
       for (FileStatus jar : jars) {
          Path jarPath = jar.getPath();
-         DistributedCache.addFileToClassPath(jarPath, conf, fs);
+         if (jarPath.getName().endsWith(".jar")) {
+            DistributedCache.addFileToClassPath(jarPath, conf, fs);
+         }
       }
    }
 

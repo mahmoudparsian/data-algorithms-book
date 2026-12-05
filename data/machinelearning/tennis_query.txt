@@ -1,0 +1,4 @@
+sunny cool high true
+overcast mild normal false
+rainy hot high false
+sunny hot normal false

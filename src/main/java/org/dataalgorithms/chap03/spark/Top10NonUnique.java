@@ -2,6 +2,7 @@ package org.dataalgorithms.chap03.spark;
 
 // STEP-0: import required classes and interfaces
 import org.dataalgorithms.util.SparkUtil;
+import org.dataalgorithms.util.Pair;
 
 import scala.Tuple2;
 import org.apache.spark.api.java.JavaRDD;
@@ -73,7 +74,7 @@ public class Top10NonUnique {
       //    input record format:
       //        <string-key><,><integer-value-count>
       JavaRDD<String> lines = ctx.textFile(args[0], 1);
-      lines.saveAsTextFile("/output/1");
+      //lines.saveAsTextFile("/output/1");
     
       // STEP-5: partition RDD 
       // public JavaRDD<T> coalesce(int numPartitions)
@@ -90,7 +91,7 @@ public class Top10NonUnique {
             return new Tuple2<String,Integer>(tokens[0], Integer.parseInt(tokens[1]));
          }
       });
-      kv.saveAsTextFile("/output/2");
+      //kv.saveAsTextFile("/output/2");
 
       // STEP-7: reduce frequent K's
       JavaPairRDD<String, Integer> uniqueKeys = kv.reduceByKey(new Function2<Integer, Integer, Integer>() {
@@ -99,18 +100,18 @@ public class Top10NonUnique {
             return i1 + i2;
          }
       });
-      uniqueKeys.saveAsTextFile("/output/3");
+      //uniqueKeys.saveAsTextFile("/output/3");
     
       // STEP-8: create a local top-N
-      JavaRDD<SortedMap<Integer, String>> partitions = uniqueKeys.mapPartitions(
-          new FlatMapFunction<Iterator<Tuple2<String,Integer>>, SortedMap<Integer, String>>() {
+      JavaRDD<SortedMap<Pair<Integer, String>, String>> partitions = uniqueKeys.mapPartitions(
+          new FlatMapFunction<Iterator<Tuple2<String,Integer>>, SortedMap<Pair<Integer, String>, String>>() {
           @Override
-          public Iterator<SortedMap<Integer, String>> call(Iterator<Tuple2<String,Integer>> iter) {
+          public Iterator<SortedMap<Pair<Integer, String>, String>> call(Iterator<Tuple2<String,Integer>> iter) {
              final int N = topN.value();
-             SortedMap<Integer, String> localTopN = new TreeMap<Integer, String>();
+             SortedMap<Pair<Integer, String>, String> localTopN = new TreeMap<Pair<Integer, String>, String>();
              while (iter.hasNext()) {
                 Tuple2<String,Integer> tuple = iter.next();
-                localTopN.put(tuple._2, tuple._1);
+                localTopN.put(new Pair<Integer, String>(tuple._2, tuple._1), tuple._1);
                 // keep only top N 
                 if (localTopN.size() > N) {
                    localTopN.remove(localTopN.firstKey());
@@ -119,17 +120,17 @@ public class Top10NonUnique {
              return Collections.singletonList(localTopN).iterator();
           }
       });
-      partitions.saveAsTextFile("/output/4");
+      //partitions.saveAsTextFile("/output/4");
 
       // STEP-9: find a final top-N
-      SortedMap<Integer, String> finalTopN = new TreeMap<Integer, String>();
-      List<SortedMap<Integer, String>> allTopN = partitions.collect();
-      for (SortedMap<Integer, String> localTopN : allTopN) {
-         for (Map.Entry<Integer, String> entry : localTopN.entrySet()) {
+      SortedMap<Pair<Integer, String>, String> finalTopN = new TreeMap<Pair<Integer, String>, String>();
+      List<SortedMap<Pair<Integer, String>, String>> allTopN = partitions.collect();
+      for (SortedMap<Pair<Integer, String>, String> localTopN : allTopN) {
+         for (Map.Entry<Pair<Integer, String>, String> entry : localTopN.entrySet()) {
              // count = entry.getKey()
              // url = entry.getValue()
              finalTopN.put(entry.getKey(), entry.getValue());
-             // keep only top N 
+             // keep only top N
              if (finalTopN.size() > N) {
                 finalTopN.remove(finalTopN.firstKey());
              }
@@ -137,8 +138,8 @@ public class Top10NonUnique {
       }
     
       // STEP-10: emit final top-N
-      for (Map.Entry<Integer, String> entry : finalTopN.entrySet()) {
-         System.out.println(entry.getKey() + "--" + entry.getValue());
+      for (Map.Entry<Pair<Integer, String>, String> entry : finalTopN.entrySet()) {
+        System.out.println(entry.getKey().getLeft() + "--" + entry.getValue());
       }
 
       System.exit(0);

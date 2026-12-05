@@ -1,0 +1,6 @@
+java is a great language
+java is a programming language
+java is green fun language
+java is great
+spark is a fast cluster computing system
+spark is great for big data

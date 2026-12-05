@@ -11,6 +11,7 @@ import org.apache.spark.api.java.function.Function;
 import org.apache.spark.sql.Row;
 //import org.apache.spark.sql.DataFrame;
 import org.apache.spark.sql.SQLContext;
+import org.apache.spark.sql.SparkSession;
 //
 import org.apache.spark.sql.Dataset;
 
@@ -26,8 +27,10 @@ public class SparkSQLExample {
     String inputPath = args[0]; // "examples/src/main/resources/people.txt"
     //
     SparkConf sparkConf = new SparkConf().setAppName("JavaSparkSQL");
-    JavaSparkContext ctx = new JavaSparkContext(sparkConf);
-    SQLContext sqlContext = new SQLContext(ctx);
+    // Spark 4: SQLContext can no longer be constructed; get it from a SparkSession
+    SparkSession spark = SparkSession.builder().config(sparkConf).getOrCreate();
+    JavaSparkContext ctx = JavaSparkContext.fromSparkContext(spark.sparkContext());
+    SQLContext sqlContext = spark.sqlContext();
 
     System.out.println("=== Data source: RDD ===");
     // Load a text file and convert each line to a Java Bean.

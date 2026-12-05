@@ -103,28 +103,29 @@ public final class BreastCancerDetectionBuildModel {
         trainingData.cache(); 
         
         // Create a Logistic Regression learner which uses the LBFGS optimizer.
-        // NOTE: the following params needs to be adjsted
+        // Spark 3+: the no-argument constructor is no longer public; these are its
+        // default values (as in Spark 2.x)
         LogisticRegressionWithSGD learner = new LogisticRegressionWithSGD(
-           1.0d, // double stepSize, 
-           1,    // int regParam, 
-           0.1d, //double miniBatchFraction, 
-           1.0d  //double arg3
+           1.0d,  // double stepSize
+           100,   // int numIterations
+           0.01d, // double regParam
+           1.0d   // double miniBatchFraction
         );
 
         // Run the actual learning algorithm on the training data.
         LogisticRegressionModel model = learner.run(trainingData.rdd());
 
         //
-        // Test the built model on a malignent and a benign samples
+        // Test the built model on a malignant and a benign samples
         Vector malignantSample = getMalignant();
         Vector benignSample = getBenign();        
         // basic testing of the built model:
-        // Now use the  model to predict Malignent or Benign
-        THE_LOGGER.info("Prediction for Malignent example: " + model.predict(malignantSample));
+        // Now use the  model to predict Malignant or Benign
+        THE_LOGGER.info("Prediction for Malignant example: " + model.predict(malignantSample));
         THE_LOGGER.info("Prediction for Benign example: " + model.predict(benignSample));
         //
         // output:
-        //      Prediction for Malignent example: 0.0
+        //      Prediction for Malignant example: 0.0
         //      Prediction for Benign example: 1.0
         
         

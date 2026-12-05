@@ -4,7 +4,7 @@ import org.apache.spark.SparkConf
 import org.apache.spark.SparkContext
 
 /**
- * Finding averge using monoid (implement using Spark's reduceByKey())
+ * Finding average using monoid (implement using Spark's reduceByKey())
  *
  * A monoid is a triple (T, ∗, z) such that ∗ is an associative 
  * binary operation on T, and z ∈ T has the property that for 
@@ -52,7 +52,7 @@ object MeanMonoidizedUsingReduceByKey {
       (tokens(0), (tokens(1).toInt, 1))
     })
 
-    val reduced = monoid.reduceByKey { case (a, b) => (a._1 + b._1, a._2 + b._2) }
+    val reduced = monoid.reduceByKey((a, b) => (a._1 + b._1, a._2 + b._2))
     val result = reduced.mapValues(f => f._1.toDouble / f._2)
 
     // For debugging

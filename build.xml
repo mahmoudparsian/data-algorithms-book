@@ -1,183 +1,162 @@
-<project name="Data Algorithms Book"  default="build_jar" basedir=".">
+<project name="Data Algorithms Book" default="build_jar" basedir=".">
 <!-- ============================================================= -->
 <!-- This is the build script for Data Algorithms Book             -->
 <!-- by using Apache's Ant  (http://ant.apache.org)                -->
 <!--                                                               -->
+<!-- Spark 4.3.0, Scala 2.13, Java 17+                             -->
+<!--   build:  ant              (or: scripts/build_with_ant.sh)    -->
+<!--   test:   ant test                                            -->
+<!--   output: dist/data_algorithms_book.jar and dist/lib/*.jar    -->
+<!--                                                               -->
+<!-- Compiles against the jars of a Spark 4.3.0 installation       -->
+<!-- (SPARK_HOME, default ~/spark-4.3.0). The few other jars       -->
+<!-- (Scala compiler, cloud9, commons-math, JUnit) are downloaded  -->
+<!-- from Maven Central into build/ant/downloads the first time.   -->
+<!--                                                               -->
 <!-- @author: Mahmoud Parsian                                      -->
 <!-- ============================================================= -->
-            
+
+   <property environment="env"/>
+   <condition property="spark.home" value="${env.SPARK_HOME}" else="${user.home}/spark-4.3.0">
+      <isset property="env.SPARK_HOME"/>
+   </condition>
+
    <property name="src" location="src/main/java"/>
    <property name="src.scala" location="src/main/scala"/>
    <property name="test" location="src/test/java"/>
-   <property name="build" location="build"/>
-   <property name="dist"  location="dist"/>
-   <property name="lib"  location="lib"/>
-   <property name="reports" location="reports"/>
-   <property environment="env"/>  
-   <property name="project_name" value="Data Algorithms Book"/>
-   
-   <!-- set scala.home -->
-   <property environment="env" />
-   <property name="scala.home" value="${env.SCALA_HOME}" />
-  
-   <path id="required_libs">
-        <fileset dir="lib" includes="**/*.jar"/>
-	    <!-- scala init begin --> 
-        <!-- <fileset dir="${env.SCALA_HOME}/lib" includes="**/*.jar"/> --> 
-	    <!-- scala init end -->         
+   <property name="build" location="build/ant"/>
+   <property name="classes" location="${build}/classes"/>
+   <property name="test.classes" location="${build}/test-classes"/>
+   <property name="downloads" location="${build}/downloads"/>
+   <property name="dist" location="dist"/>
+
+   <property name="scala.version" value="2.13.18"/>
+   <property name="maven.central" value="https://repo1.maven.org/maven2"/>
+
+   <!-- jars needed at run time that are not part of Spark (copied to dist/lib) -->
+   <property name="cloud9.jar" value="cloud9-1.3.2.jar"/>
+   <property name="commons-math.jar" value="commons-math-2.2.jar"/>
+
+   <path id="spark.jars">
+      <fileset dir="${spark.home}/jars" includes="*.jar"/>
    </path>
 
+   <path id="compile.classpath">
+      <path refid="spark.jars"/>
+      <pathelement location="${downloads}/${cloud9.jar}"/>
+      <pathelement location="${downloads}/${commons-math.jar}"/>
+   </path>
 
-   <target name="build_jar"  depends="init">
-   
-        <echo message="compiling scala src..."/>                 
- 		<scalac srcdir="${src.scala}" 
- 		        destdir="${build}"
-                classpathref="required_libs"
-      			force="never"
-      			deprecation="on">
-                <!-- force="changed"> -->
-    		    <include name="**/*.scala"/> 
-  		</scalac>  
-  		
-        <echo message="compiling java src..."/>         		
-        <javac includeantruntime="false"
-               srcdir="src" 
-               destdir="build"
-               classpathref="required_libs"
-               source="1.8" 
-               target="1.8" 
-               debug="true" 
-               fork="true" 
-               memorymaximumsize="512m"
-               deprecation="false" 
-               optimize="false" 
-               failonerror="true" 
-               verbose="false">
-               <compilerarg line="-encoding ISO-8859-1"/>
-        </javac> 
-            			  	       
-        <jar destfile="dist/data_algorithms_book.jar"
-             basedir="build"
-        />  
+   <path id="scala.compiler">
+      <pathelement location="${downloads}/scala-compiler-${scala.version}.jar"/>
+      <pathelement location="${downloads}/scala-reflect-${scala.version}.jar"/>
+      <pathelement location="${downloads}/scala-library-${scala.version}.jar"/>
+   </path>
+
+   <target name="init" description="check SPARK_HOME, download the jars that are not in Spark">
+      <fail message="SPARK_HOME=${spark.home} is not a Spark installation (set SPARK_HOME)">
+         <condition><not><available file="${spark.home}/jars" type="dir"/></not></condition>
+      </fail>
+      <mkdir dir="${downloads}"/>
+      <get dest="${downloads}" skipexisting="true" usetimestamp="false">
+         <url url="${maven.central}/org/scala-lang/scala-compiler/${scala.version}/scala-compiler-${scala.version}.jar"/>
+         <url url="${maven.central}/org/scala-lang/scala-reflect/${scala.version}/scala-reflect-${scala.version}.jar"/>
+         <url url="${maven.central}/org/scala-lang/scala-library/${scala.version}/scala-library-${scala.version}.jar"/>
+         <url url="${maven.central}/edu/umd/cloud9/1.3.2/${cloud9.jar}"/>
+         <url url="${maven.central}/org/apache/commons/commons-math/2.2/${commons-math.jar}"/>
+         <url url="${maven.central}/junit/junit/4.13.2/junit-4.13.2.jar"/>
+         <url url="${maven.central}/org/hamcrest/hamcrest-all/1.3/hamcrest-all-1.3.jar"/>
+      </get>
    </target>
-    
-   <target name="myenv"  description="print some basic information about my environment">
+
+   <target name="build_jar" depends="init" description="compile Scala and Java sources, build dist/data_algorithms_book.jar">
+      <mkdir dir="${classes}"/>
+      <!--
+        Scala 2.13 no longer has Ant tasks (<scalac>), so run the Scala compiler itself.
+        It compiles src/main/scala and reads src/main/java (joint compilation).
+      -->
+      <echo message="compiling scala src..."/>
+      <pathconvert property="scala.sources" pathsep=" " refid="scala.source.files">
+         <map from="${basedir}/" to=""/>
+      </pathconvert>
+      <pathconvert property="compile.classpath.string" refid="compile.classpath"/>
+      <java classname="scala.tools.nsc.Main" classpathref="scala.compiler" fork="true" failonerror="true">
+         <arg line="-d ${classes} -classpath '${compile.classpath.string}' -release 17 -encoding UTF-8 -language:postfixOps -nowarn"/>
+         <arg line="${scala.sources}"/>
+      </java>
+
+      <echo message="compiling java src..."/>
+      <javac includeantruntime="false"
+             srcdir="${src}"
+             destdir="${classes}"
+             release="17"
+             encoding="UTF-8"
+             debug="true"
+             fork="true"
+             memorymaximumsize="1g"
+             deprecation="false"
+             failonerror="true">
+         <classpath>
+            <path refid="compile.classpath"/>
+            <pathelement location="${classes}"/>
+         </classpath>
+         <compilerarg value="-nowarn"/>
+      </javac>
+
+      <mkdir dir="${dist}/lib"/>
+      <jar destfile="${dist}/data_algorithms_book.jar" basedir="${classes}"/>
+      <copy todir="${dist}/lib">
+         <fileset dir="${downloads}" includes="${cloud9.jar} ${commons-math.jar}"/>
+      </copy>
+      <echo message="built ${dist}/data_algorithms_book.jar"/>
+   </target>
+
+   <!-- every .java and .scala file of src/main (the Scala compiler reads both) -->
+   <fileset id="scala.source.files.set" dir="${basedir}">
+      <include name="src/main/scala/**/*.scala"/>
+      <include name="src/main/java/**/*.java"/>
+   </fileset>
+   <path id="scala.source.files"><fileset refid="scala.source.files.set"/></path>
+
+   <target name="test" depends="build_jar" description="compile and run the JUnit tests">
+      <mkdir dir="${test.classes}"/>
+      <path id="test.classpath">
+         <path refid="compile.classpath"/>
+         <pathelement location="${classes}"/>
+         <pathelement location="${test.classes}"/>
+         <pathelement location="${downloads}/junit-4.13.2.jar"/>
+         <pathelement location="${downloads}/hamcrest-all-1.3.jar"/>
+      </path>
+      <javac includeantruntime="false" srcdir="${test}" destdir="${test.classes}" release="17"
+             encoding="UTF-8" classpathref="test.classpath" failonerror="true"/>
+      <!-- the JUnit test classes (files named *Test.java) -->
+      <pathconvert property="test.classnames" pathsep=" ">
+         <fileset dir="${test}" includes="**/*Test.java"/>
+         <chainedmapper>
+            <globmapper from="${test}/*.java" to="*" handledirsep="true"/>
+            <packagemapper from="*" to="*"/>
+         </chainedmapper>
+      </pathconvert>
+      <java classname="org.junit.runner.JUnitCore" classpathref="test.classpath" fork="true" failonerror="true">
+         <arg line="${test.classnames}"/>
+      </java>
+   </target>
+
+   <target name="clean" description="clean up">
+      <delete dir="${classes}"/>
+      <delete dir="${test.classes}"/>
+      <delete file="${dist}/data_algorithms_book.jar"/>
+      <delete dir="${dist}/lib"/>
+   </target>
+
+   <target name="myenv" description="print some basic information about my environment">
       <echo>----------------------------</echo>
-      <echo>"ant.file=${ant.file}"</echo>
       <echo>"ant.version=${ant.version}"</echo>
-      <echo>"ant.project.name=${ant.project.name}"</echo>
       <echo>"ant.java.version=${ant.java.version}"</echo>
       <echo>"java.home=${java.home}"</echo>
-      <echo>"ANT_HOME=${env.ANT_HOME}"</echo>
-      <echo>"JAVA_HOME=${env.JAVA_HOME}"</echo>
-      <echo>"SCALA_HOME=${env.SCALA_HOME}"</echo>
+      <echo>"spark.home=${spark.home}"</echo>
+      <echo>"scala.version=${scala.version}"</echo>
       <echo>----------------------------</echo>
    </target>
- 
-   <target name="compile" depends="build_jar" description="compile the source code " >
-      <javac includeantruntime="false"
-             srcdir="test" 
-             destdir="build"
-             source="1.8" 
-             target="1.8" 
-             debug="true" 
-             fork="true" 
-             memorymaximumsize="512m"
-             deprecation="false" 
-             optimize="false" 
-             failonerror="true" 
-             verbose="false">
 
-             <classpath>
-                <fileset dir="lib">
-                    <include name="**/*.jar"/>
-                </fileset>
-                <fileset dir="dist">
-                    <include name="**/*.jar"/>
-                </fileset>
-             </classpath>
-       </javac>
-   </target>
-
-   <target name="dist" depends="clean,compile" description="generate the distributable files " >
-   </target>
-
-   <target name="clean"  description="clean up" >
-      <delete dir="${build}"/>
-      <delete dir="${dist}"/>
-      <delete dir="${reports}"/>
-   </target>
-
-   <target name="runtests" depends="compile" description="run your test suite" >
-
-      <junit printsummary="yes" haltonfailure="yes" showoutput="yes" >
-        <classpath>
-             <pathelement path="${build}"/>
-             <fileset dir="lib">
-                 <include name="**/*.jar"/>
-             </fileset>
-             <fileset dir="dist">
-                 <include name="**/*.jar"/>
-             </fileset>
-        </classpath>
-
-        <batchtest fork="yes" todir="${reports}/raw/">
-           <formatter type="xml"/>
-           <fileset dir="${tests}">
-               <include name="**/Test*.java"/>
-           </fileset>
-        </batchtest>
-      </junit>
-   </target>
-
-   <target name ="test" depends="runtests">
-       <junitreport todir="${reports}">
-           <fileset dir="${reports}/raw/">
-               <include name="TEST-*.xml"/>
-           </fileset>
-           <report format="frames" todir="${reports}\html\"/>
-       </junitreport>
-   </target>
-
-   <target name ="run" depends="" description="if this project can be run, run it" >
-   </target>
-
-   <!-- supporting targets -->
-   <target name="init" description="initialize the build environment" >
-       <!-- Create the time stamp -->
-       <tstamp/>
-       <!-- Create directory structures -->
-       <mkdir dir="${build}"/>
-       <mkdir dir="${lib}"/>
-       <mkdir dir="${dist}"/>
-       <mkdir dir="${reports}"/>
-       <mkdir dir="${reports}/raw/"/>
-       <mkdir dir="${reports}/html/"/>
-
-	   <!-- scala init begin --> 
-  		<property
-    		name="scala-library.jar"
-    		value="${scala.home}/lib/scala-library.jar"
-     	/>
-  		<path id="build.classpath">
-    		<pathelement location="${scala-library.jar}"   />
-    		<!-- <pathelement location="${your.path}"   /> -->
-    		<pathelement location="${build.dir}"   />
-  		</path>
-  		<taskdef resource="scala/tools/ant/antlib.xml">
-    		<classpath>
-      			<pathelement location="${scala.home}/lib/scala-compiler.jar"   />
-      			<pathelement location="${scala.home}/lib/scala-reflect.jar"   />
-      			<pathelement location="${scala-library.jar}"   />
-    		</classpath>
-  		</taskdef>
-	   <!-- scala init end --> 
-  	         
-   </target>
-
-  
-   <target name="all" depends="clean, test">
-   </target>
- 
 </project>

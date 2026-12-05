@@ -17,7 +17,7 @@ The `spark-assembly-1.6.0-hadoop2.6.0.jar` will be copied/downloaded from the fo
     
 Subsequent builds will not copy the big jar file.
 
-Sample [log](./misc/option1-log.txt) of Option-1 is provided.
+Sample [log](./option1-log.txt) of Option-1 is provided.
 
 Option-2: Download 
 ==================

@@ -61,7 +61,7 @@ public class SparkMeanMonoidized  {
       //        <string-key><TAB><long-value>
       JavaSparkContext ctx = new JavaSparkContext();
       JavaRDD<String> records = ctx.textFile(inputPath, 1);
-      records.saveAsTextFile("/output/2");
+      records.saveAsTextFile("output/2");
 
       // STEP-3: create a monoid
       // map input(T) into (K,V) pair, which is monodic
@@ -72,13 +72,13 @@ public class SparkMeanMonoidized  {
              Tuple2<Long,Integer> V = new Tuple2<Long,Integer>(Long.parseLong(tokens[1]), 1);
              return new Tuple2<String,Tuple2<Long,Integer>>(K, V);
       });
-      monoid.saveAsTextFile("/output/3");
+      monoid.saveAsTextFile("output/3");
 
       // STEP-4: reduce frequent K's with preserving monoids
       // Combiners may be used without losing the semantics of "mean"
       JavaPairRDD<String, Tuple2<Long,Integer>> reduced = monoid.reduceByKey(
               (Tuple2<Long,Integer> v1, Tuple2<Long,Integer> v2) -> new Tuple2<Long,Integer>(v1._1+ v2._1, v1._2+ v2._2));
-      reduced.saveAsTextFile("/output/4");
+      reduced.saveAsTextFile("output/4");
       // now reduced RDD has the desired values for final output     
 
       // STEP-5: find mean by mapping values
@@ -90,7 +90,7 @@ public class SparkMeanMonoidized  {
               reduced.mapValues((Tuple2<Long, Integer> s) -> ( (double) s._1 / (double) s._2 ) 
       );
       
-      mean.saveAsTextFile("/output/5");
+      mean.saveAsTextFile("output/5");
       System.exit(0);
    }
 }

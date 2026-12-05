@@ -3,10 +3,11 @@
 
 Chapter 01: Secondary Sorting
 ==========
-The purpose of this chapter is to have a sorted values 
-for reducer keys.  For example, if our input is like 
-time series (sample is given below), the the values for 
-each key is sorted. 
+The purpose of this chapter is to associate sorted 
+values with reducer keys. For example, if our input has 
+an ordering over values for each key as in a 
+time series (a sample is given below), the values for 
+each key should be sorted (e.g. by time) after reducing.
 
 
 Each input record has the following format:
@@ -66,14 +67,14 @@ echo "JAVA_HOME=$JAVA_HOME"
 #
 export BOOK_HOME=/Users/mparsian/zmp/github/data-algorithms-book
 export SPARK_HOME=/Users/mparsian/spark-1.6.1-bin-hadoop2.6
-export SPARK_MASTER=spark://localhost:7077
+export SPARK_MASTER=spark://localhost:7077 # (can also use "local" if not running a cluster)
 export SPARK_JAR=$BOOK_HOME/lib/spark-assembly-1.6.0-hadoop2.6.0.jar
 export APP_JAR=$BOOK_HOME/dist/data_algorithms_book.jar
 # define input parameters
-INPUT="file://$BOOK_HOME/time_series.txt"
+INPUT="file://$BOOK_HOME/resource/time_series.txt"
 OUTPUT="file://$BOOK_HOME/output"
 #
-prog=org.dataalgorithms.chap01.spark.SparkSecondarySortUsingCombineByKey
+prog=org.dataalgorithms.chap01.spark.SecondarySortUsingCombineByKey
 $SPARK_HOME/bin/spark-submit  --class $prog --master $SPARK_MASTER $APP_JAR $INPUT $OUTPUT
 ````
 
