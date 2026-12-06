@@ -132,7 +132,7 @@ public class SparkGeneAggregationByAverage {
     
     final String referenceType = args[0];        // {"r1", "r2", "r3", "r4"}
     final String filterType = args[1];           // {"up", "down", "abs"}
-    final Double filterValueThreshold = new Double(args[2]);
+    final Double filterValueThreshold = Double.valueOf(args[2]);
     final String biosets = args[3]; 
      
     System.out.println("args[0]: <referenceType>="+referenceType);

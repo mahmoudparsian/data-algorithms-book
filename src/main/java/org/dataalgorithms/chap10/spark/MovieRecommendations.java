@@ -59,7 +59,7 @@ public class MovieRecommendations {
       	String[] record = s.split("\t");
       	String user = record[0];
       	String movie = record[1];
-      	Integer rating = new Integer(record[2]);
+      	Integer rating = Integer.valueOf(record[2]);
       	Tuple2<String,Integer> userAndRating = new Tuple2<String,Integer>(user, rating);
         return new Tuple2<String,Tuple2<String,Integer>>(movie, userAndRating);
       }
