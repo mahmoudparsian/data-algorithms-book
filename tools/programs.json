@@ -468,7 +468,7 @@
     "org.dataalgorithms.chap16.mapreduce.TriangleCounterDriver": {
       "args": [
         "{root}/data/chap16/edges.txt",
-        "output"
+        "{out}/output"
       ],
       "workdir": true
     },
@@ -775,7 +775,7 @@
     },
     "org.dataalgorithms.chapB04.rankproduct.spark.SparkRankProductUsingCombineByKey": {
       "args": [
-        "output",
+        "{out}/output",
         "3",
         "{root}/data/rp1.txt",
         "{root}/data/rp2.txt",
@@ -785,7 +785,7 @@
     },
     "org.dataalgorithms.chapB04.rankproduct.spark.SparkRankProductUsingGroupByKey": {
       "args": [
-        "output",
+        "{out}/output",
         "3",
         "{root}/data/rp1.txt",
         "{root}/data/rp2.txt",
@@ -795,7 +795,7 @@
     },
     "org.dataalgorithms.chapB04.rankproduct.sparkwithlambda.SparkRankProductUsingCombineByKey": {
       "args": [
-        "output",
+        "{out}/output",
         "3",
         "{root}/data/rp1.txt",
         "{root}/data/rp2.txt",
@@ -805,7 +805,7 @@
     },
     "org.dataalgorithms.chapB04.rankproduct.sparkwithlambda.SparkRankProductUsingGroupByKey": {
       "args": [
-        "output",
+        "{out}/output",
         "3",
         "{root}/data/rp1.txt",
         "{root}/data/rp2.txt",
@@ -934,7 +934,7 @@
       "args": [
         "3",
         "{root}/data/friends.txt",
-        "output"
+        "{out}/output"
       ],
       "workdir": true
     },
