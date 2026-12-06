@@ -42,8 +42,9 @@ Run one program
     scripts/run_mapreduce.sh org.dataalgorithms.chapB01.wordcount.mapreduce.WordCountDriver \
         2 data/chapB01/words.txt /tmp/wordcount_output
 
-The arguments of every program (with the sample inputs) are in
-[`tools/programs.json`](../tools/programs.json). On a cluster, use `spark-submit
+Every program, with a ready-to-run command and its sample input, is listed on its
+chapter page (for example [chapter 3](../docs/chapters/chap03.md)); the pages are
+generated from [`tools/programs.json`](../tools/programs.json) by `tools/make_index.py`. On a cluster, use `spark-submit
 --master yarn` or `hadoop jar` with the same jar, as described in the book.
 
 Run all programs
