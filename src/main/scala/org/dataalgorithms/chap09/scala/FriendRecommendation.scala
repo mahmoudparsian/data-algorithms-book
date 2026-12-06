@@ -4,7 +4,7 @@ import org.apache.spark.SparkConf
 import org.apache.spark.SparkContext
 
 /**
- * FriendRecommendation: recommed friends...
+ * FriendRecommendation: recommend friends...
  * 
  * @author Gaurav Bhardwaj (gauravbhardwajemail@gmail.com)
  *

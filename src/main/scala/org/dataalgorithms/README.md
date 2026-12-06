@@ -15,8 +15,8 @@ Chapter                             |  Title                                    
 [Chapter 06](./chap06/scala/)       |  Moving Average                                 |
 [Chapter 07](./chap07/scala/)       |  Market Basket Analysis: Find Association Rules |
 [Chapter 08](./chap08/scala/)       |  Find Common Friends                            |
-[Chapter 09](./chap09/scala/)       |  Friend Recommendation: recommed friends        |
-[Chapter 10](./chap10/scala/)       |  Movie Recommendation: recommed movies          |
+[Chapter 09](./chap09/scala/)       |  Friend Recommendation: recommend friends       |
+[Chapter 10](./chap10/scala/)       |  Movie Recommendation: recommend movies         |
 [Chapter 11](./chap11/scala/)       |  Markov algorithm: smart email marketing        |
 [Chapter 12](./chap12/scala/)       |  Kmeans Example                                 |
 [Chapter 13](./chap13/scala/)       |  kNN algorithm                                  |
