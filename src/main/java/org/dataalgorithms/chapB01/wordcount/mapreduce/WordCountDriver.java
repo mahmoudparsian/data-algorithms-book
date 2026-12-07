@@ -44,7 +44,7 @@ public class WordCountDriver  extends Configured implements Tool {
        // if a word length is less than N,  
        // then that word will be ignored.
        int N = Integer.parseInt(args[0]);
-       // brodcast N, which may be used in map() and reduce()
+       // broadcast N, which may be used in map() and reduce()
        job.getConfiguration().setInt("word.count.ignored.length", N);   
          
        job.setInputFormatClass(TextInputFormat.class); 

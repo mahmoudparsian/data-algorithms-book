@@ -38,7 +38,7 @@ object SparkSQLRelativeFrequency {
     val input = args(1)
     val output = args(2)
 
-    val brodcastWindow = sc.broadcast(neighborWindow)
+    val broadcastWindow = sc.broadcast(neighborWindow)
 
     val rawData = sc.textFile(input)
 
@@ -59,8 +59,8 @@ object SparkSQLRelativeFrequency {
       val tokens = line.split("\\s")
       for {
         i <- 0 until tokens.length
-        start = if (i - brodcastWindow.value < 0) 0 else i - brodcastWindow.value
-        end = if (i + brodcastWindow.value >= tokens.length) tokens.length - 1 else i + brodcastWindow.value
+        start = if (i - broadcastWindow.value < 0) 0 else i - broadcastWindow.value
+        end = if (i + broadcastWindow.value >= tokens.length) tokens.length - 1 else i + broadcastWindow.value
         j <- start to end if (j != i)
       } yield Row(tokens(i), tokens(j), 1)
     })

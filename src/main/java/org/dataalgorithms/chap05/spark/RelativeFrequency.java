@@ -43,7 +43,7 @@ public class RelativeFrequency {
         String input = args[1];
         String output = args[2];
 
-        final Broadcast<Integer> brodcastWindow = sc.broadcast(neighborWindow);
+        final Broadcast<Integer> broadcastWindow = sc.broadcast(neighborWindow);
 
         JavaRDD<String> rawData = sc.textFile(input);
 
@@ -59,8 +59,8 @@ public class RelativeFrequency {
                 List<Tuple2<String, Tuple2<String, Integer>>> list = new ArrayList<Tuple2<String, Tuple2<String, Integer>>>();
                 String[] tokens = line.split("\\s");
                 for (int i = 0; i < tokens.length; i++) {
-                    int start = (i - brodcastWindow.value() < 0) ? 0 : i - brodcastWindow.value();
-                    int end = (i + brodcastWindow.value() >= tokens.length) ? tokens.length - 1 : i + brodcastWindow.value();
+                    int start = (i - broadcastWindow.value() < 0) ? 0 : i - broadcastWindow.value();
+                    int end = (i + broadcastWindow.value() >= tokens.length) ? tokens.length - 1 : i + broadcastWindow.value();
                     for (int j = start; j <= end; j++) {
                         if (j != i) {
                             list.add(new Tuple2<String, Tuple2<String, Integer>>(tokens[i], new Tuple2<String, Integer>(tokens[j], 1)));

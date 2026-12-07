@@ -47,7 +47,7 @@ public class SparkSQLRelativeFrequency {
         String input = args[1];
         String output = args[2];
 
-        final Broadcast<Integer> brodcastWindow = sc.broadcast(neighborWindow);
+        final Broadcast<Integer> broadcastWindow = sc.broadcast(neighborWindow);
 
         /*
          * Schema (word, neighbour, frequency)
@@ -60,7 +60,7 @@ public class SparkSQLRelativeFrequency {
         JavaRDD<String> rawData = sc.textFile(input);
 
         /*
-	 * Transform the input to the format: (word, (neighbour, 1))
+         * Transform the input to the format: (word, (neighbour, 1))
          */
         JavaRDD<Row> rowRDD = rawData
                 .flatMap(new FlatMapFunction<String, Row>() {
@@ -71,10 +71,10 @@ public class SparkSQLRelativeFrequency {
                         List<Row> list = new ArrayList<>();
                         String[] tokens = line.split("\\s");
                         for (int i = 0; i < tokens.length; i++) {
-                            int start = (i - brodcastWindow.value() < 0) ? 0
-                                    : i - brodcastWindow.value();
-                            int end = (i + brodcastWindow.value() >= tokens.length) ? tokens.length - 1
-                                    : i + brodcastWindow.value();
+                            int start = (i - broadcastWindow.value() < 0) ? 0
+                                    : i - broadcastWindow.value();
+                            int end = (i + broadcastWindow.value() >= tokens.length) ? tokens.length - 1
+                                    : i + broadcastWindow.value();
                             for (int j = start; j <= end; j++) {
                                 if (j != i) {
                                     list.add(RowFactory.create(tokens[i], tokens[j], 1));
