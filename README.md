@@ -217,7 +217,7 @@ the chapter 3 Top-10 fix and the Gradle build (PR #43), and to all contributors.
 - [Scala Spark solutions](src/main/scala/org/dataalgorithms)
 - [Introduction to MapReduce](src/main/java/org/dataalgorithms/chapB09/charcount)
 - [Submit a Spark job from Java code](misc/how-to-submit-spark-job-from-java-code.md)
-- [Spark for cancer outlier profile analysis](http://hadoopsummit.uservoice.com/forums/344955-data-science-analytics-and-spark/suggestions/11664381-spark-solution-for-cancer-outlier-profile-analysis)
+- [Spark for cancer outlier profile analysis](https://web.archive.org/web/20160316234650/http://hadoopsummit.uservoice.com/forums/344955-data-science-analytics-and-spark/suggestions/11664381-spark-solution-for-cancer-outlier-profile-analysis)
 - [Webinars and presentations](misc/webinars.md)
 - [Author book signing](misc/book-signing.md)
 - [My favorite quotes](misc/favorite_quotes/README.md)

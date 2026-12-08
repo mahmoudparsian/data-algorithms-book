@@ -37,7 +37,7 @@ object MovingAverage {
     val input = args(2)
     val output = args(3)
 
-    val brodcastWindow = sc.broadcast(window)
+    val broadcastWindow = sc.broadcast(window)
 
     val rawData = sc.textFile(input)
 
@@ -60,7 +60,7 @@ object MovingAverage {
       val queue = new scala.collection.mutable.Queue[Double]()
       for (TimeSeriesData <- values) yield {
         queue.enqueue(TimeSeriesData.closingStockPrice)
-        if (queue.size > brodcastWindow.value)
+        if (queue.size > broadcastWindow.value)
           queue.dequeue
 
         (dateFormat.format(new java.util.Date(TimeSeriesData.timeStamp)), (queue.sum / queue.size))

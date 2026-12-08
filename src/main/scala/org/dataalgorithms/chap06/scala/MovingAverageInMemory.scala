@@ -35,7 +35,7 @@ object MovingAverageInMemory {
     val input = args(1)
     val output = args(2)
 
-    val brodcastWindow = sc.broadcast(window)
+    val broadcastWindow = sc.broadcast(window)
 
     val rawData = sc.textFile(input)
     val keyValue = rawData.map(line => {
@@ -53,7 +53,7 @@ object MovingAverageInMemory {
       val queue = new scala.collection.mutable.Queue[Double]()
       for (tup <- sortedValues) yield {
         queue.enqueue(tup._2)
-        if (queue.size > brodcastWindow.value)
+        if (queue.size > broadcastWindow.value)
           queue.dequeue
 
         (dateFormat.format(new java.util.Date(tup._1)), (queue.sum / queue.size))

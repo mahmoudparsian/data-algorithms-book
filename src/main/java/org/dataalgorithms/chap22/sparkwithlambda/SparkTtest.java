@@ -40,7 +40,7 @@ public class SparkTtest {
             String value = line.trim();
             String[] tokens = value.split("\t");
             String biosetID = tokens[0];
-            Double time = new Double(tokens[1]);
+            Double time = Double.valueOf(tokens[1]);
             map.put(biosetID, time);
          }
          System.out.println("createTimeTable() map="+map);
