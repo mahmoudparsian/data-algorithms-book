@@ -6,7 +6,7 @@ Programs of chapter 4 of the book *Data Algorithms* (O'Reilly, 2015), running on
 
 **Chapter notes:** [chap04](../../src/main/java/org/dataalgorithms/chap04/README.md) · [chap04/scala](../../src/main/scala/org/dataalgorithms/chap04/scala/README.md)
 
-**Sample input:** [`src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv`](../../src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv) · [`src/main/scala/org/dataalgorithms/chap04/scala/users.tsv`](../../src/main/scala/org/dataalgorithms/chap04/scala/users.tsv)
+**Sample input:** [`data/chap04/transactions.tsv`](../../data/chap04/transactions.tsv) · [`data/chap04/users.tsv`](../../data/chap04/users.tsv) · [`src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv`](../../src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv) · [`src/main/scala/org/dataalgorithms/chap04/scala/users.tsv`](../../src/main/scala/org/dataalgorithms/chap04/scala/users.tsv)
 
 Run the commands from the repository folder after building the jar ([Running the programs](../../misc/running_the_programs.md)).
 
@@ -63,7 +63,7 @@ scripts/run_spark.sh org.dataalgorithms.chap04.scala.SparkLeftOuterJoin src/main
 Source: [`LeftJoinDriver.java`](../../src/main/java/org/dataalgorithms/chap04/mapreduce/LeftJoinDriver.java)
 
 ```bash
-scripts/run_mapreduce.sh org.dataalgorithms.chap04.mapreduce.LeftJoinDriver src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv src/main/scala/org/dataalgorithms/chap04/scala/users.tsv /tmp/data-algorithms/chap04.mapreduce.LeftJoinDriver/output
+scripts/run_mapreduce.sh org.dataalgorithms.chap04.mapreduce.LeftJoinDriver data/chap04/transactions.tsv data/chap04/users.tsv /tmp/data-algorithms/chap04.mapreduce.LeftJoinDriver/output
 ```
 
 ### `chap04.mapreduce.LocationCountDriver`

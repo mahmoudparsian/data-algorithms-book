@@ -121,8 +121,8 @@
     },
     "org.dataalgorithms.chap04.mapreduce.LeftJoinDriver": {
       "args": [
-        "src/main/scala/org/dataalgorithms/chap04/scala/transactions.tsv",
-        "src/main/scala/org/dataalgorithms/chap04/scala/users.tsv",
+        "data/chap04/transactions.tsv",
+        "data/chap04/users.tsv",
         "{out}/output"
       ]
     },
