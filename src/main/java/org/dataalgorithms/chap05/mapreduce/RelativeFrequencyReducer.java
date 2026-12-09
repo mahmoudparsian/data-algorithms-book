@@ -36,7 +36,7 @@ public class RelativeFrequencyReducer
 
     }
 
-    private int getTotalCount(Iterable<IntWritable> values) {
+    protected int getTotalCount(Iterable<IntWritable> values) {
         int sum = 0;
         for (IntWritable value : values) {
             sum += value.get();
