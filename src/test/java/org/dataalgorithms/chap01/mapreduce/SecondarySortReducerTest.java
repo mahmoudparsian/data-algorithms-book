@@ -1,6 +1,5 @@
 package org.dataalgorithms.chap01.mapreduce;
 
-import static org.junit.Assert.*;
 import org.junit.Test;
 import org.mockito.Mockito;
 

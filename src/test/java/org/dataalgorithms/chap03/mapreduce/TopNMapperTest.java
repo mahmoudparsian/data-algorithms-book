@@ -1,6 +1,5 @@
 package org.dataalgorithms.chap03.mapreduce;
 
-import static org.junit.Assert.*;
 import org.junit.Test;
 import org.mockito.Mockito;
 import org.mockito.InOrder;
@@ -8,8 +7,6 @@ import org.mockito.InOrder;
 import org.apache.hadoop.io.IntWritable;
 import org.apache.hadoop.io.NullWritable;
 import org.apache.hadoop.io.Text;
-
-import org.dataalgorithms.util.Pair;
 
 import java.io.IOException;
 

@@ -1,6 +1,5 @@
 package org.dataalgorithms.chap02.mapreduce;
 
-import org.apache.hadoop.io.LongWritable;
 import org.dataalgorithms.util.DateUtil;
 import org.apache.hadoop.io.Text;
 
