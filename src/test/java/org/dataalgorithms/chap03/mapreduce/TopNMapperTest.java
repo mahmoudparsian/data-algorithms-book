@@ -3,6 +3,7 @@ package org.dataalgorithms.chap03.mapreduce;
 import static org.junit.Assert.*;
 import org.junit.Test;
 import org.mockito.Mockito;
+import org.mockito.InOrder;
 
 import org.apache.hadoop.io.IntWritable;
 import org.apache.hadoop.io.NullWritable;
@@ -111,16 +112,17 @@ public class TopNMapperTest {
           1000--catkilo
           2000--cat2000
         */
-        Mockito.verify(mockContext).write(NullWritable.get(), new Text("cat22,22"));
-        Mockito.verify(mockContext).write(NullWritable.get(), new Text("cat23,23"));
-        Mockito.verify(mockContext).write(NullWritable.get(), new Text("cat67,67"));
-        Mockito.verify(mockContext).write(NullWritable.get(), new Text("cat100,100"));
-        Mockito.verify(mockContext).write(NullWritable.get(), new Text("cat200,200"));
-        Mockito.verify(mockContext).write(NullWritable.get(), new Text("cat300,300"));
-        Mockito.verify(mockContext).write(NullWritable.get(), new Text("cat1000,1000"));
-        Mockito.verify(mockContext).write(NullWritable.get(), new Text("cat1k,1000"));
-        Mockito.verify(mockContext).write(NullWritable.get(), new Text("catkilo,1000"));
-        Mockito.verify(mockContext).write(NullWritable.get(), new Text("cat2000,2000"));
+        InOrder inOrderMockContext = Mockito.inOrder(mockContext);
+        inOrderMockContext.verify(mockContext).write(NullWritable.get(), new Text("cat22,22"));
+        inOrderMockContext.verify(mockContext).write(NullWritable.get(), new Text("cat23,23"));
+        inOrderMockContext.verify(mockContext).write(NullWritable.get(), new Text("cat67,67"));
+        inOrderMockContext.verify(mockContext).write(NullWritable.get(), new Text("cat100,100"));
+        inOrderMockContext.verify(mockContext).write(NullWritable.get(), new Text("cat200,200"));
+        inOrderMockContext.verify(mockContext).write(NullWritable.get(), new Text("cat300,300"));
+        inOrderMockContext.verify(mockContext).write(NullWritable.get(), new Text("cat1000,1000"));
+        inOrderMockContext.verify(mockContext).write(NullWritable.get(), new Text("cat1k,1000"));
+        inOrderMockContext.verify(mockContext).write(NullWritable.get(), new Text("catkilo,1000"));
+        inOrderMockContext.verify(mockContext).write(NullWritable.get(), new Text("cat2000,2000"));
         // ones which should NOT be included
         Mockito.verify(mockContext, Mockito.never()).write(NullWritable.get(), new Text("cat1,12"));
         Mockito.verify(mockContext, Mockito.never()).write(NullWritable.get(), new Text("cat2,13"));
