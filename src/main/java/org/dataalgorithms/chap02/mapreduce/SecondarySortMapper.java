@@ -36,7 +36,7 @@ public class SecondarySortMapper
 			   
        String[] tokens = StringUtils.split(value.toString().trim(), ",");
        if (tokens.length == 3) {
-          // tokens[0] = stokSymbol
+          // tokens[0] = stockSymbol
           // tokens[1] = timestamp (as date)
           // tokens[2] = price as double
           Date date = DateUtil.getDate(tokens[1]);

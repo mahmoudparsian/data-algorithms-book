@@ -8,7 +8,6 @@ import java.util.ArrayList;
 
 import static org.junit.Assert.*;
 import org.junit.Test;
-import org.junit.Before;
 import org.mockito.Mockito;
 class TestableRelativeFrequencyReducer extends RelativeFrequencyReducer {
     public void reduce(PairOfWords key, Iterable<IntWritable> values, Context context) throws IOException, InterruptedException {
