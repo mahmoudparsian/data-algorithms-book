@@ -17,6 +17,7 @@ public class SecondarySortMapperTest {
         LongWritable key = new LongWritable();
         Text value = new Text("ILMN,2013-12-05,97.65");
         ssm.map(key, value, mockContext);
+        // TODO - ensure/update to be timezone invariant
         long timestamp = DateUtil.getDate("2013-12-05").getTime();
         NaturalValue expectedReducerValue = new NaturalValue(timestamp, Double.parseDouble("97.65"));
         CompositeKey expectedReducerKey = new CompositeKey("ILMN", timestamp);

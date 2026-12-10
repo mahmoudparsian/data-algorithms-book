@@ -33,7 +33,6 @@ public class TopNMapper extends
    @Override
    public void map(Text key, IntWritable value, Context context)
          throws IOException, InterruptedException {
-
       String keyAsString = key.toString();
       int frequency =  value.get();
       String compositeValue = keyAsString + "," + frequency;
