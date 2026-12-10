@@ -6,7 +6,7 @@ Programs of chapter 1 of the book *Data Algorithms* (O'Reilly, 2015), running on
 
 **Chapter notes:** [chap01](../../src/main/java/org/dataalgorithms/chap01/README.md) · [chap01/scala](../../src/main/scala/org/dataalgorithms/chap01/scala/README.md)
 
-**Sample input:** [`resource/time_series.txt`](../../resource/time_series.txt) · [`src/main/java/org/dataalgorithms/chap01/spark/sample_input.txt`](../../src/main/java/org/dataalgorithms/chap01/spark/sample_input.txt)
+**Sample input:** [`data/chap01/sample_input.txt`](../../data/chap01/sample_input.txt) · [`resource/time_series.txt`](../../resource/time_series.txt) · [`src/main/java/org/dataalgorithms/chap01/spark/sample_input.txt`](../../src/main/java/org/dataalgorithms/chap01/spark/sample_input.txt)
 
 Run the commands from the repository folder after building the jar ([Running the programs](../../misc/running_the_programs.md)).
 
@@ -89,5 +89,5 @@ spark-submit src/python/chap01/SparkSecondarySort.py "local[*]" resource/time_se
 Source: [`SecondarySortDriver.java`](../../src/main/java/org/dataalgorithms/chap01/mapreduce/SecondarySortDriver.java)
 
 ```bash
-scripts/run_mapreduce.sh org.dataalgorithms.chap01.mapreduce.SecondarySortDriver src/main/java/org/dataalgorithms/chap01/spark/sample_input.txt /tmp/data-algorithms/chap01.mapreduce.SecondarySortDriver/output
+scripts/run_mapreduce.sh org.dataalgorithms.chap01.mapreduce.SecondarySortDriver data/chap01/sample_input.txt /tmp/data-algorithms/chap01.mapreduce.SecondarySortDriver/output
 ```

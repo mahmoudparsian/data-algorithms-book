@@ -2,7 +2,7 @@
   "programs": {
     "org.dataalgorithms.chap01.mapreduce.SecondarySortDriver": {
       "args": [
-        "src/main/java/org/dataalgorithms/chap01/spark/sample_input.txt",
+        "data/chap01/sample_input.txt",
         "{out}/output"
       ]
     },
