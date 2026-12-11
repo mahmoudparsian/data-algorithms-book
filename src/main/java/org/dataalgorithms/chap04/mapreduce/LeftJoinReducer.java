@@ -42,7 +42,7 @@ public class LeftJoinReducer
       	 // the remaining elements must be product pair
       	 PairOfStrings productPair = iterator.next(); 
       	 System.out.println("productPair="+productPair.toString());
-         productID.set(productPair.getRightElement());
+         productID = new Text(productPair.getRightElement());
          context.write(productID, locationID);
       }
    }
