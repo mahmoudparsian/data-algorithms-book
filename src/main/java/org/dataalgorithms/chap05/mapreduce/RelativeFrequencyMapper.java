@@ -55,12 +55,12 @@ public class RelativeFrequencyMapper
                     continue;
                 }
                 pair.setNeighbor(tokens[j].replaceAll("\\W", ""));
-                context.write(pair, ONE);
+                context.write(new PairOfWords(pair.getWord(), pair.getNeighbor()), ONE);
             }
             //
             pair.setNeighbor("*");
             totalCount.set(end - start);
-            context.write(pair, totalCount);
+            context.write(new PairOfWords(pair.getWord(), pair.getNeighbor()), new IntWritable(totalCount.get()));
         }
     }
 }
