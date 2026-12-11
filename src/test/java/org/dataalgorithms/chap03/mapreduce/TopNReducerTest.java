@@ -8,7 +8,6 @@ import org.apache.hadoop.io.IntWritable;
 import org.apache.hadoop.io.NullWritable;
 import org.apache.hadoop.io.Text;
 import java.util.List;
-
 import java.io.IOException;
 
 class TestableTopNReducer extends TopNReducer {
