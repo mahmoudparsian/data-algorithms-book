@@ -9,6 +9,7 @@ import org.apache.hadoop.mapreduce.lib.input.SequenceFileInputFormat;
 import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
 import org.apache.hadoop.mapreduce.lib.output.TextOutputFormat;
 import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+import org.apache.log4j.Logger;
 
 /** 
  * LocationCountDriver is driver class for counting locations.
@@ -18,7 +19,14 @@ import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
  */
 public class LocationCountDriver {
 
+   private static Logger THE_LOGGER = Logger.getLogger(LocationCountDriver.class);
+
    public static void main( String[] args ) throws Exception {
+      if (args.length != 2) {
+           THE_LOGGER.warn("Usage: (run after LeftJoinDriver)\nLocationCountDriver <left_join_phase_output_path> <location_count_driver_phase_output_path>");
+           System.exit(1);
+      }
+
       Path input = new Path(args[0]);
       Path output = new Path(args[1]);
       Configuration conf = new Configuration();

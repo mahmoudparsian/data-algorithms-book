@@ -13,7 +13,7 @@ import org.dataalgorithms.util.DateUtil;
  * 
  * SecondarySortReducer 
  * 
- * Data arrive sorted to reducer.
+ * Data arrives sorted at the reducer.
  * 
  * @author Mahmoud Parsian
  *

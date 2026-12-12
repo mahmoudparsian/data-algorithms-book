@@ -87,20 +87,31 @@ public class NaturalValue
 
 	}
 
-	/**
-	 * Used in sorting the data in the reducer
-	 */
-	@Override
-	public int compareTo(NaturalValue data) {
-		if (this.timestamp  < data.timestamp ) {
-			return -1;
-		} 
-		else if (this.timestamp  > data.timestamp ) {
-			return 1;
-		}
-		else {
-		   return 0;
-		}
-	}
+        /**
+         * Used in sorting the data in the reducer
+         */
+        @Override
+        public int compareTo(NaturalValue data) {
+                if (this.timestamp  < data.timestamp ) {
+                        return -1;
+                }
+                else if (this.timestamp  > data.timestamp ) {
+                        return 1;
+                }
+                if (this.price < data.price) {
+                    return -1;
+                } else if (this.price > data.price) {
+                    return 1;
+                }
+                return 0;
+        }
+
+       @Override
+       public boolean equals(Object o) {
+           if (o == null || !(o instanceof NaturalValue)) {
+               return false;
+           }
+           return this.compareTo((NaturalValue)o) == 0;
+       }
 
 }

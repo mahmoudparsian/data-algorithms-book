@@ -1,5 +1,6 @@
 package org.dataalgorithms.chap04.mapreduce;
 
+import org.apache.log4j.Logger;
 import org.apache.hadoop.fs.Path;
 import org.apache.hadoop.io.Text;
 import org.apache.hadoop.conf.Configuration;
@@ -18,8 +19,14 @@ import edu.umd.cloud9.io.pair.PairOfStrings;
  *
  */
 public class LeftJoinDriver {
-  
+
+  private static Logger THE_LOGGER = Logger.getLogger(LeftJoinDriver.class);
+
   public static void main( String[] args ) throws Exception {
+      if (args.length != 3) {
+           THE_LOGGER.warn("Usage: LeftJoinDriver <transactions_file.tsv> <users_file.tsv> <left_join_phase_output_path>");
+           System.exit(1);
+      }
       Path transactions = new Path(args[0]);  // input
       Path users = new Path(args[1]);         // input
       Path output = new Path(args[2]);        // output

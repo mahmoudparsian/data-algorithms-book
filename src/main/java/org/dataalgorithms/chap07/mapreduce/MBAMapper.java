@@ -19,17 +19,13 @@ import org.dataalgorithms.util.Combination;
  * Implement the map() function.
  *
  * Market Basket Analysis Algorithm: find the association rule for the list of items 
- * in a basket; That is, there are transaction data in a store
- * <ul>
- * <li>trx1: apple, cracker, soda, corn </li>
- * <l1>trax2: icecream, soda, bread</li>
- * <li>...</li>
- * <ul>
- * 
- * <p>
- * The code reads the data as 
- * key: first item
- * value: the rest of the items
+ * in a basket; starting here in the MapReduce example with a sub-problem, 
+ * asking what are pairs (or n-tuples) of items people frequently buy together? 
+ * (See the Spark solutions for a complete solution, all the way to association rules.)
+ *
+ * Detail:
+ * "[The] map() function accepts a transaction, which is a set of items {I1, I2, ..., IN} purchased by a customer."
+ * "[G]enerates a set of key-value pairs, where the key is an order of N combination of items in a given transaction and the value is an integer, 1 (to indicate a combination has been seen once). The mapper's setup() method reads "number_of_pairs" from Hadoop's Configuration object."
  *
  * @author Mahmoud Parsian
  *
@@ -68,7 +64,7 @@ public class MBAMapper extends Mapper<LongWritable, Text, Text, IntWritable> {
       generateMapperOutput(numberOfPairs, items, context);
    }
    
-   private static List<String> convertItemsToList(String line) {
+   protected static List<String> convertItemsToList(String line) {
       if ((line == null) || (line.length() == 0)) {
          // no mapper output will be generated
          return null;
@@ -103,8 +99,8 @@ public class MBAMapper extends Mapper<LongWritable, Text, Text, IntWritable> {
       for (List<String> itemList: sortedCombinations) {
          System.out.println("itemlist="+itemList.toString());
          reducerKey.set(itemList.toString());
-         context.write(reducerKey, NUMBER_ONE);
-      }   
+         context.write(new Text(reducerKey.toString()), new IntWritable(1));//NUMBER_ONE); // repeated use of same instance not compatible with Mockito testing
+      }
    }
    
 }

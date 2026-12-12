@@ -36,13 +36,15 @@ public class SecondarySortMapper
 			   
        String[] tokens = StringUtils.split(value.toString().trim(), ",");
        if (tokens.length == 3) {
-          // tokens[0] = stokSymbol
+          // tokens[0] = stockSymbol
           // tokens[1] = timestamp (as date)
           // tokens[2] = price as double
+          // TODO - ensure/update this to be timezone invariant
           Date date = DateUtil.getDate(tokens[1]);
           if (date == null) {
           	 return;
           }
+
           long timestamp = date.getTime();
           reducerKey.set(tokens[0], timestamp); 
           reducerValue.set(timestamp, Double.parseDouble(tokens[2]));

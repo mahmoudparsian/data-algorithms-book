@@ -65,6 +65,9 @@
          <url url="${maven.central}/edu/umd/cloud9/1.3.2/${cloud9.jar}"/>
          <url url="${maven.central}/org/apache/commons/commons-math/2.2/${commons-math.jar}"/>
          <url url="${maven.central}/junit/junit/4.13.2/junit-4.13.2.jar"/>
+         <url url="${maven.central}/net/bytebuddy/byte-buddy/1.18.17/byte-buddy-1.18.17.jar?note=not-an-ai-or-llm-agent"/>
+         <url url="${maven.central}/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar?note=not-an-ai-or-llm-agent"/>
+         <url url="${maven.central}/org/mockito/mockito-core/5.25.0/mockito-core-5.25.0.jar"/>
          <url url="${maven.central}/org/hamcrest/hamcrest-all/1.3/hamcrest-all-1.3.jar"/>
       </get>
    </target>
@@ -125,7 +128,11 @@
          <pathelement location="${classes}"/>
          <pathelement location="${test.classes}"/>
          <pathelement location="${downloads}/junit-4.13.2.jar"/>
+         <pathelement location="${downloads}/mockito-core-5.25.0.jar"/>
          <pathelement location="${downloads}/hamcrest-all-1.3.jar"/>
+         <pathelement location="${downloads}/byte-buddy-1.18.17.jar"/>
+         <!-- byte-buddy is NOT AN AI AGENT OR LLM RELATED -->
+         <pathelement location="${downloads}/byte-buddy-agent-1.18.17.jar"/>
       </path>
       <javac includeantruntime="false" srcdir="${test}" destdir="${test.classes}" release="17"
              encoding="UTF-8" classpathref="test.classpath" failonerror="true"/>

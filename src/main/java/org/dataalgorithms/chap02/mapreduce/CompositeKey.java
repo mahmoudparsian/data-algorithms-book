@@ -61,19 +61,24 @@ public class CompositeKey implements WritableComparable<CompositeKey> {
 		out.writeLong(this.timestamp);
 	}
 
-	@Override
-	public int compareTo(CompositeKey other) {
-		if (this.stockSymbol.compareTo(other.stockSymbol) != 0) {
-			return this.stockSymbol.compareTo(other.stockSymbol);
-		} 
-		else if (this.timestamp != other.timestamp) {
-			return timestamp < other.timestamp ? -1 : 1;
-		} 
-		else {
-			return 0;
-		}
+        @Override
+        public int compareTo(CompositeKey other) {
+                if (this.stockSymbol.compareTo(other.stockSymbol) != 0) {
+                        return this.stockSymbol.compareTo(other.stockSymbol);
+                }
+                else if (this.timestamp != other.timestamp) {
+                        return timestamp < other.timestamp ? -1 : 1;
+                }
+                return 0;
+        }
 
-	}
+        @Override
+        public boolean equals(Object o) {
+            if (o == null || !(o instanceof CompositeKey)) {
+                return false;
+            }
+            return this.compareTo((CompositeKey)o) == 0;
+        }
 
 	public static class CompositeKeyComparator extends WritableComparator {
 		public CompositeKeyComparator() {
