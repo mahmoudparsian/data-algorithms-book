@@ -101,6 +101,15 @@ public class TimeSeriesData
 		   return 0;
 		}
 	}
+
+       @Override
+       public boolean equals(Object other) {
+           if (other == null || !(other instanceof TimeSeriesData)) {
+               return false;
+           }
+           TimeSeriesData otherData = (TimeSeriesData)other;
+           return (this.timestamp == otherData.timestamp) && (this.value == otherData.value);
+       }
 	
 	public String toString() {
        return "("+timestamp+","+value+")";

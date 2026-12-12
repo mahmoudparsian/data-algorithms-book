@@ -36,6 +36,8 @@ public class SortInMemory_MovingAverageMapper
           // tokens[0] = name of timeseries as string
           // tokens[1] = timestamp
           // tokens[2] = value of timeseries as double
+
+	   // TODO - use a timezone invariant representation
           Date date = DateUtil.getDate(tokens[1]);
           if (date == null) {
           	 return;

@@ -70,7 +70,7 @@ public class SortInMemory_MovingAverageReducer
         	long timestamp = timeseries.get(i).getTimestamp();
         	outputValue.set(DateUtil.getDateAsString(timestamp) + "," + movingAverage);
         	// send output to HDFS
-        	context.write(key, outputValue);
+        	context.write(key, new Text(outputValue.toString()));
         	
         	// prepare for next iteration
         	sum -= timeseries.get(i-windowSize+1).getValue();

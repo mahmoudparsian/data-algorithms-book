@@ -10,17 +10,9 @@ import org.apache.hadoop.mapreduce.Reducer;
  * MBAReducer aggregates count of all items paired.
  *
  * Market Basket Analysis Algorithm: find the association rule for the list of items 
- * in a basket; That is, there are transaction data in a store
- * <ul>
- * <li>trx1: apple, cracker, soda, corn </li>
- * <l1>trax2: icecream, soda, bread</li>
- * <li>...</li>
- * <ul>
- * 
- * <p>
- * The code reads the data as 
- * key: first item
- * value: the rest of the items
+ * in a basket; starting here in the MapReduce example with a sub-problem, 
+ * asking what are pairs (or n-tuples) of items people frequently buy together? 
+ * (See the Spark solutions for a complete solution, all the way to association rules.)
  *
  * @author Mahmoud Parsian
  *
